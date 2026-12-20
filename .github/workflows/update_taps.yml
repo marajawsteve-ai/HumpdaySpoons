@@ -2,9 +2,8 @@ name: Update SpoonsTap Live Data
 
 on:
   schedule:
-    # Runs daily at 08:30 and 16:30 UTC
     - cron: "30 8,16 * * *"
-  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,18 +16,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "22"
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Install wetherspoons-api
+        run: npm install wetherspoons-api
 
       - name: Run tap list fetcher
-        env:
-          JDW_API_KEY: ${{ secrets.JDW_API_KEY }}
-        run: python fetch_taps.py
+        run: node fetch_taps.mjs
 
       - name: Commit and push updated JSON
         run: |

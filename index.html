@@ -241,3 +241,460 @@
 <body>
   <header>
     <div class="container">
+      <div class="brand">
+        <h1>🍺 SpoonsTap</h1>
+        <span id="statusPill" class="status-pill">Loading UK data…</span>
+      </div>
+      <div class="controls">
+        <input id="postcodeInput" type="text" placeholder="Enter UK postcode (default: GU51 1ER)" />
+        <button id="postcodeBtn" class="primary">Find Nearest</button>
+        <button id="gpsBtn">📍 Use GPS</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="taps">🍺 Local Tap Board</button>
+      <button class="mode-tab" data-mode="cheapest">🏆 UK Cheapest Pint Finder</button>
+    </div>
+
+    <!-- TAB 1: LOCAL TAP BOARD -->
+    <section id="tapsView">
+      <div id="pubBar" class="pub-bar"></div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="beers">Beers, Ales & Ciders</button>
+          <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
+      </div>
+
+      <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
+      <div id="tapGrid" class="grid"></div>
+    </section>
+
+    <!-- TAB 2: UK CHEAPEST PINT FINDER -->
+    <section id="cheapestView" class="hidden">
+      <div class="finder-search-row">
+        <input id="nationalSearchInput" type="text" placeholder="Search any UK beer or cider (e.g. BrewDog Punk IPA, Guinness, Ruddles)…" />
+        <div class="filter-group">
+          <button class="filter-btn radius-btn active" data-radius="0">All UK</button>
+          <button class="filter-btn radius-btn" data-radius="10">10 mi</button>
+          <button class="filter-btn radius-btn" data-radius="25">25 mi</button>
+          <button class="filter-btn radius-btn" data-radius="50">50 mi</button>
+        </div>
+      </div>
+
+      <div id="drinkMatchBar" class="quick-picks"></div>
+      <div id="nationalMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
+  </main>
+
+  <script>
+    // Default landing location: GU51 1ER (Fleet, Hampshire)
+    const DEFAULT_COORDS = { lat: 51.29, lng: -0.85 };
+
+    const REAL_ALE_STYLE_REGEX = /\b(real ale|cask ale|golden ale|amber ale|dark ale|ruby ale|brown ale|pale ale|blonde ale|red ale|session ale|craft ale|traditional bitter|best bitter|bitter|stout|porter|mild|esb|ipa|session ipa|hazy ipa|ale)\b/i;
+
+    const EXCLUDE_GUEST_REGEX = /\b(lager|pilsner|cider|cyder|low alcohol|alcohol free|0\.0%|non-alcoholic|brewdog|guinness|stella|madri|peroni|carlsberg|moretti|corona|leffe|newcastle brown|carling|coors|fosters|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados|kopparberg|strongbow|stowford|thatchers|bulmers|magners|old mout|aspall|lilleys|inch'?s)\b/i;
+
+    const POPULAR_BEERS = [
+      'BrewDog Punk IPA', 'Guinness', 'Greene King Ruddles Best',
+      'Greene King Abbot Ale', 'Sharp\'s Doom Bar', 'Madri Excepcional',
+      'Stowford Press Apple cider', 'Strongbow'
+    ];
+
+    const TASTING_GUIDE = [
+      { match: /hazy jane/i, style: 'Hazy IPA', abv: '5.0%', desc: 'Unfiltered, juicy New England IPA packed with pineapple, mango, and stone fruit with low bitterness.' },
+      { match: /punk ipa/i, style: 'Craft IPA', abv: '5.2%', desc: 'Punchy tropical fruit, grapefruit, and pineapple notes backed by a crisp, spiky hop bitterness.' },
+      { match: /elvis juice/i, style: 'Grapefruit IPA', abv: '6.5%', desc: 'Zesty, hop-forward IPA loaded with bitter pink grapefruit, blood orange, and pine.' },
+      { match: /bravehop/i, style: 'Session IPA', abv: '4.0%', desc: 'Bright, citrusy Scottish session IPA bursting with grapefruit, lemon, and tropical hops.' },
+      { match: /ruddles best/i, style: 'Traditional Bitter', abv: '3.7%', desc: 'Smooth, light-bodied session bitter with gentle malty sweetness and subtle floral hops.' },
+      { match: /abbot ale/i, style: 'Premium Amber Ale', abv: '5.0%', desc: 'Rich, full-bodied malty ale with fruity berry notes and a balanced, hoppy finish.' },
+      { match: /doom bar/i, style: 'Amber Ale', abv: '4.0%', desc: 'Balanced Cornish amber ale with roasted malt, sweet resinous hops, and a dry finish.' },
+      { match: /newcastle brown/i, style: 'Brown Ale', abv: '4.7%', desc: 'Classic smooth brown ale with toasted caramel, nutty malt, and a mild, slightly sweet finish.' },
+      { match: /leffe blonde/i, style: 'Belgian Blonde Ale', abv: '6.6%', desc: 'Smooth, full-bodied abbey beer with subtle notes of vanilla, clove, and soft citrus.' },
+      { match: /carlsberg pilsner/i, style: 'Danish Pilsner', abv: '3.4%', desc: 'Light, crisp, and refreshing pilsner with delicate malty notes and a clean hop bitterness.' },
+      { match: /madri/i, style: 'Mediterranean Lager', abv: '4.6%', desc: 'Crisp, clean, and refreshing golden lager with light malty sweetness and a smooth finish.' },
+      { match: /peroni/i, style: 'Italian Lager', abv: '5.0%', desc: 'Crisp, dry, and refreshing pale lager with subtle citrus aroma and a clean finish.' },
+      { match: /stella.*unfiltered/i, style: 'Unfiltered Lager', abv: '5.0%', desc: 'Naturally hazy, fuller-bodied Belgian lager with rich malted barley and crisp Saaz hops.' },
+      { match: /stella/i, style: 'Belgian Lager', abv: '4.6%', desc: 'Crisp, clean continental lager with a distinctive floral hop bitterness.' },
+      { match: /stowford press/i, style: 'Medium-Dry Cider', abv: '4.5%', desc: 'Crisp Herefordshire apple cider with a refreshing, balanced medium-dry finish.' },
+      { match: /lilleys.*apples.*pears/i, style: 'Fruit Cider', abv: '5.2%', desc: 'Juicy, easy-drinking blend of crisp Somerset apples and sweet, refreshing pears.' },
+      { match: /guinness/i, style: 'Irish Dry Stout', abv: '4.2%', desc: 'Velvety, creamy stout with roasted barley, dark coffee, and bittersweet chocolate notes.' }
+    ];
+
+    function inferStyleInfo(name) {
+      if (/\b(hazy|neipa)\b/i.test(name)) return { style: 'Hazy IPA', desc: 'Unfiltered, juicy hop-forward ale with tropical fruit notes and soft bitterness.' };
+      if (/\bsession ipa\b/i.test(name)) return { style: 'Session IPA', desc: 'Lighter-bodied, crisp IPA with bright citrus and floral hop character.' };
+      if (/\bipa\b/i.test(name)) return { style: 'IPA', desc: 'Hop-forward India Pale Ale with citrus, pine, and a crisp bitter finish.' };
+      if (/\bpale ale\b/i.test(name)) return { style: 'Pale Ale', desc: 'Balanced, golden pale ale with light malt sweetness and refreshing citrus hops.' };
+      if (/\bstout\b/i.test(name)) return { style: 'Stout', desc: 'Dark, rich stout with roasted malt, coffee, and dark chocolate notes.' };
+      if (/\bporter\b/i.test(name)) return { style: 'Porter', desc: 'Smooth dark ale with toasted malt, caramel, and subtle cocoa richness.' };
+      if (/\bgolden ale\b/i.test(name)) return { style: 'Golden Ale', desc: 'Crisp, refreshing light-coloured ale with gentle fruity hops.' };
+      if (/\bamber ale\b/i.test(name)) return { style: 'Amber Ale', desc: 'Malty, copper-coloured ale with caramel sweetness and balanced hops.' };
+      if (/\bbitter\b/i.test(name)) return { style: 'Traditional Bitter', desc: 'Classic British cask bitter with biscuity malt and earthy hop balance.' };
+      if (/\bpilsner\b/i.test(name)) return { style: 'Pilsner', desc: 'Crisp, clean golden lager with a snappy, floral hop finish.' };
+      if (/\blager\b/i.test(name)) return { style: 'Lager', desc: 'Clean, chilled, and refreshing golden lager.' };
+      if (/\bcider\b/i.test(name)) return { style: 'Cider', desc: 'Crisp, fruity orchard cider with a refreshing finish.' };
+      if (/\bale\b/i.test(name)) return { style: 'Real Ale', desc: 'Traditional British ale with balanced malt and hop character.' };
+      return { style: '', desc: '' };
+    }
+
+    let nationalData = null;
+    let descriptions = {};
+    let pubs = [];
+    let pubTapsByIdx = [];
+    let selectedPubIdx = 0;
+    let currentFilter = 'beers';
+    let userCoords = null;
+
+    let selectedNationalDrink = null;
+    let radiusMiles = 0;
+
+    const statusPill = document.getElementById('statusPill');
+    const pubBar = document.getElementById('pubBar');
+    const tapGrid = document.getElementById('tapGrid');
+    const pubMeta = document.getElementById('pubMeta');
+    const searchInput = document.getElementById('searchInput');
+
+    const tapsView = document.getElementById('tapsView');
+    const cheapestView = document.getElementById('cheapestView');
+    const nationalSearchInput = document.getElementById('nationalSearchInput');
+    const drinkMatchBar = document.getElementById('drinkMatchBar');
+    const nationalMeta = document.getElementById('nationalMeta');
+    const leaderboard = document.getElementById('leaderboard');
+
+    function haversineMiles(lat1, lon1, lat2, lon2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 3958.8;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function enrichDrink(item) {
+      const name = item.name;
+      const ai = descriptions[name] || {};
+      const guide = TASTING_GUIDE.find((g) => g.match.test(name));
+      const inferred = inferStyleInfo(name);
+
+      const abvVal = ai.abv || guide?.abv || '';
+      const style = ai.style || guide?.style || inferred.style || '';
+      const description = ai.desc || guide?.desc || inferred.desc || '';
+      const nameAndStyle = `${name} ${style}`;
+
+      const isGuestAle =
+        !EXCLUDE_GUEST_REGEX.test(nameAndStyle) &&
+        (REAL_ALE_STYLE_REGEX.test(style || name) || name.includes(' - '));
+
+      return {
+        name,
+        style,
+        description,
+        abv: abvVal ? `${abvVal.replace(/%$/, '')}% ABV` : '',
+        price: `£${Number(item.price).toFixed(2)}`,
+        priceNum: Number(item.price),
+        isGuestAle
+      };
+    }
+
+    function renderPubBar() {
+      const visiblePubs = pubs.slice(0, 15);
+      pubBar.innerHTML = visiblePubs.map((p) => {
+        const dist = p._distance != null ? ` (${p._distance.toFixed(1)} mi)` : '';
+        const active = p.idx === selectedPubIdx ? 'active' : '';
+        return `<button class="pub-chip ${active}" data-idx="${p.idx}">${p.name}${dist}</button>`;
+      }).join('');
+
+      pubBar.querySelectorAll('.pub-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPubIdx = Number(btn.dataset.idx);
+          renderPubBar();
+          renderTaps();
+        });
+      });
+    }
+
+    function renderTaps() {
+      const pub = pubs.find((p) => p.idx === selectedPubIdx);
+      if (!pub) {
+        tapGrid.innerHTML = `<div class="empty">No pub data loaded.</div>`;
+        return;
+      }
+
+      const rawDrinks = pubTapsByIdx[pub.idx] || [];
+      const query = searchInput.value.trim().toLowerCase();
+
+      const drinks = rawDrinks
+        .map(enrichDrink)
+        .filter((d) => {
+          if (currentFilter === 'guests' && !d.isGuestAle) return false;
+          if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
+          return true;
+        })
+        .sort((a, b) => a.priceNum - b.priceNum);
+
+      pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${rawDrinks.length} beers & ciders`;
+
+      if (!drinks.length) {
+        tapGrid.innerHTML = `<div class="empty">No matching beers found. Try switching to <strong>Beers, Ales & Ciders</strong> or clearing your search.</div>`;
+        return;
+      }
+
+      tapGrid.innerHTML = drinks.map((d) => `
+        <article class="card">
+          <div>
+            <div class="card-head">
+              <div class="beer-name">${d.name}</div>
+              <div class="price">${d.price}</div>
+            </div>
+            <div class="meta">
+              ${d.style ? `<span class="badge-style">${d.style}</span>` : ''}
+              ${d.abv ? `<span class="badge-abv">${d.abv}</span>` : ''}
+            </div>
+          </div>
+          ${d.description ? `<p class="desc">${d.description}</p>` : ''}
+        </article>
+      `).join('');
+    }
+
+    // --- UK CHEAPEST PINT FINDER ---
+    function renderNationalFinder() {
+      if (!nationalData) return;
+      const allDrinkNames = Object.keys(nationalData.drinks || {});
+      const q = nationalSearchInput.value.trim().toLowerCase();
+
+      let matches;
+      if (q) {
+        matches = allDrinkNames
+          .filter((name) => name.toLowerCase().includes(q))
+          .sort((a, b) => (nationalData.drinks[b]?.length || 0) - (nationalData.drinks[a]?.length || 0))
+          .slice(0, 14);
+        if (matches.length && (!selectedNationalDrink || !matches.includes(selectedNationalDrink))) {
+          selectedNationalDrink = matches[0];
+        }
+      } else {
+        matches = POPULAR_BEERS.filter((b) => nationalData.drinks[b]);
+        if (!matches.length) matches = allDrinkNames.slice(0, 10);
+      }
+
+      drinkMatchBar.innerHTML = matches.map((name) => {
+        const active = name === selectedNationalDrink ? 'active' : '';
+        return `<button class="pick-chip ${active}" data-drink="${name.replace(/"/g, '&quot;')}">${name}</button>`;
+      }).join('');
+
+      drinkMatchBar.querySelectorAll('.pick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedNationalDrink = btn.dataset.drink;
+          renderNationalFinder();
+        });
+      });
+
+      if (!selectedNationalDrink || !nationalData.drinks[selectedNationalDrink]) {
+        nationalMeta.textContent = `0 matching drinks found across ${nationalData.total_pubs} UK pubs.`;
+        leaderboard.innerHTML = `<div class="empty">No matching beer found. Try another search term (e.g. <strong>Punk IPA</strong>, <strong>Guinness</strong>, or <strong>Ruddles</strong>).</div>`;
+        return;
+      }
+
+      const entries = nationalData.drinks[selectedNationalDrink].map(([pubIdx, price]) => {
+        const [name, postcode, lat, lng] = nationalData.pubs[pubIdx];
+        const dist = (userCoords && lat && lng)
+          ? haversineMiles(userCoords.lat, userCoords.lng, lat, lng)
+          : null;
+        return { name, postcode, price, dist };
+      });
+
+      let filtered = entries;
+      if (radiusMiles > 0) {
+        if (!userCoords) {
+          nationalMeta.textContent = `Enter a postcode or click "Use GPS" above to filter within ${radiusMiles} miles.`;
+          leaderboard.innerHTML = `<div class="empty">Set your postcode or GPS location at the top of the page to see the cheapest pints within <strong>${radiusMiles} miles</strong>.</div>`;
+          return;
+        }
+        filtered = entries.filter((e) => e.dist != null && e.dist <= radiusMiles);
+      }
+
+      if (!filtered.length) {
+        nationalMeta.textContent = `${selectedNationalDrink} — 0 pubs found within ${radiusMiles} miles.`;
+        leaderboard.innerHTML = `<div class="empty">No Wetherspoons within ${radiusMiles} miles currently list <strong>${selectedNationalDrink}</strong>. Try a wider radius or <strong>All UK</strong>.</div>`;
+        return;
+      }
+
+      const cheapest = filtered[0].price;
+      const avg = filtered.reduce((sum, e) => sum + e.price, 0) / filtered.length;
+      const scopeLabel = radiusMiles > 0 ? `within ${radiusMiles} mi` : 'across the UK';
+
+      nationalMeta.textContent = `${selectedNationalDrink} — Found at ${filtered.length} pubs ${scopeLabel} • Cheapest: £${cheapest.toFixed(2)} • Avg: £${avg.toFixed(2)}`;
+
+      const topList = filtered.slice(0, 50);
+      leaderboard.innerHTML = topList.map((row, idx) => {
+        const rank = idx + 1;
+        const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+        return `
+          <div class="rank-row">
+            <div class="rank-badge ${rankClass}">#${rank}</div>
+            <div>
+              <div class="rank-pub">${row.name}</div>
+              <div class="rank-sub">${row.postcode || 'UK Wetherspoon'}</div>
+            </div>
+            <div>
+              <div class="rank-price">£${row.price.toFixed(2)}</div>
+              ${row.dist != null ? `<div class="rank-dist">${row.dist.toFixed(1)} mi away</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- POSTCODE & GPS LOCATION ---
+    function applyUserCoords(lat, lng) {
+      userCoords = { lat, lng };
+      pubs.forEach((p) => {
+        p._distance = (p.lat && p.lng) ? haversineMiles(lat, lng, p.lat, p.lng) : null;
+      });
+      pubs.sort((a, b) => (a._distance ?? 9999) - (b._distance ?? 9999));
+      selectedPubIdx = pubs[0]?.idx ?? 0;
+      renderPubBar();
+      pubBar.scrollTo({ left: 0, behavior: 'smooth' });
+      renderTaps();
+      renderNationalFinder();
+    }
+
+    async function searchByPostcode() {
+      const btn = document.getElementById('postcodeBtn');
+      const raw = document.getElementById('postcodeInput').value.trim();
+      if (!raw) return;
+
+      const clean = raw.replace(/\s+/g, '');
+      btn.textContent = 'Searching…';
+      btn.disabled = true;
+
+      try {
+        let res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(clean)}`);
+        let json = await res.json();
+
+        if (json.status !== 200) {
+          res = await fetch(`https://api.postcodes.io/outcodes/${encodeURIComponent(clean)}`);
+          json = await res.json();
+        }
+        if (json.status !== 200 || !json.result) throw new Error('Invalid postcode');
+
+        applyUserCoords(json.result.latitude, json.result.longitude);
+      } catch {
+        alert('Could not find that UK postcode. Try a full postcode like GU51 1ER.');
+      } finally {
+        btn.textContent = 'Find Nearest';
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('postcodeBtn').addEventListener('click', searchByPostcode);
+    document.getElementById('postcodeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchByPostcode();
+    });
+
+    document.getElementById('gpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return alert('Geolocation is not supported on this device.');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => applyUserCoords(pos.coords.latitude, pos.coords.longitude),
+        () => alert('Unable to get your location. Please allow location access or enter a postcode.')
+      );
+    });
+
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        if (mode === 'cheapest') {
+          tapsView.classList.add('hidden');
+          cheapestView.classList.remove('hidden');
+          renderNationalFinder();
+        } else {
+          cheapestView.classList.add('hidden');
+          tapsView.classList.remove('hidden');
+        }
+      });
+    });
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTaps();
+      });
+    });
+
+    document.querySelectorAll('.radius-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.radius-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        radiusMiles = Number(btn.dataset.radius);
+        renderNationalFinder();
+      });
+    });
+
+    searchInput.addEventListener('input', renderTaps);
+    nationalSearchInput.addEventListener('input', renderNationalFinder);
+
+    async function init() {
+      try {
+        const [natRes, descRes] = await Promise.all([
+          fetch('./data/national_prices.json', { cache: 'no-store' }),
+          fetch('./data/descriptions.json', { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!natRes.ok) throw new Error(`HTTP ${natRes.status}`);
+        nationalData = await natRes.json();
+        if (descRes && descRes.ok) {
+          descriptions = await descRes.json();
+        }
+
+        pubs = (nationalData.pubs || []).map(([name, postcode, lat, lng], idx) => ({
+          idx,
+          name,
+          postcode,
+          lat: lat ? Number(lat) : null,
+          lng: lng ? Number(lng) : null,
+          _distance: null
+        }));
+
+        pubTapsByIdx = Array.from({ length: pubs.length }, () => []);
+        for (const [drinkName, entries] of Object.entries(nationalData.drinks || {})) {
+          for (const [pubIdx, price] of entries) {
+            if (pubTapsByIdx[pubIdx]) {
+              pubTapsByIdx[pubIdx].push({ name: drinkName, price });
+            }
+          }
+        }
+
+        const availableNames = Object.keys(nationalData.drinks || {});
+        selectedNationalDrink =
+          POPULAR_BEERS.find((b) => nationalData.drinks[b]) ||
+          availableNames.find((n) => /punk ipa/i.test(n)) ||
+          availableNames[0] ||
+          null;
+
+        const updated = nationalData.last_updated
+          ? new Date(nationalData.last_updated).toLocaleString('en-GB')
+          : 'Unknown';
+        statusPill.textContent = `Live • ${pubs.length} UK Pubs • ${updated}`;
+
+        // Default to GU51 1ER on initial page load
+        applyUserCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lng);
+      } catch (err) {
+        statusPill.textContent = 'Error loading national_prices.json';
+        tapGrid.innerHTML = `<div class="empty">Could not load <code>./data/national_prices.json</code> (${err.message}). Make sure the <strong>Update UK National Pint Prices</strong> workflow has run at least once.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

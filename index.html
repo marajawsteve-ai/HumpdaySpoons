@@ -117,6 +117,12 @@
       justify-content: space-between;
       margin: 14px 0;
     }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .filter-btn {
       padding: 6px 12px;
@@ -127,6 +133,12 @@
       background: var(--accent);
       color: #111;
       border-color: var(--accent);
+    }
+    .sort-select {
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     .grid {
@@ -268,7 +280,15 @@
           <button class="filter-btn active" data-filter="beers">Beers, Ales & Ciders</button>
           <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
         </div>
-        <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
+        <div class="toolbar-right">
+          <select id="sortSelect" class="sort-select" aria-label="Sort drinks">
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="abv-desc">ABV: High → Low</option>
+            <option value="abv-asc">ABV: Low → High</option>
+          </select>
+          <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 190px; padding: 7px 10px; font-size: 0.88rem;" />
+        </div>
       </div>
 
       <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
@@ -350,6 +370,7 @@
     let pubTapsByIdx = [];
     let selectedPubIdx = 0;
     let currentFilter = 'beers';
+    let currentSort = 'price-asc';
     let userCoords = null;
 
     let selectedNationalDrink = null;
@@ -360,6 +381,7 @@
     const tapGrid = document.getElementById('tapGrid');
     const pubMeta = document.getElementById('pubMeta');
     const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
 
     const tapsView = document.getElementById('tapsView');
     const cheapestView = document.getElementById('cheapestView');
@@ -385,6 +407,8 @@
       const inferred = inferStyleInfo(name);
 
       const abvVal = ai.abv || guide?.abv || '';
+      const parsedAbv = parseFloat(abvVal);
+      const abvNum = Number.isNaN(parsedAbv) ? null : parsedAbv;
       const style = ai.style || guide?.style || inferred.style || '';
       const description = ai.desc || guide?.desc || inferred.desc || '';
       const nameAndStyle = `${name} ${style}`;
@@ -398,6 +422,7 @@
         style,
         description,
         abv: abvVal ? `${abvVal.replace(/%$/, '')}% ABV` : '',
+        abvNum,
         price: `£${Number(item.price).toFixed(2)}`,
         priceNum: Number(item.price),
         isGuestAle
@@ -438,7 +463,22 @@
           if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
           return true;
         })
-        .sort((a, b) => a.priceNum - b.priceNum);
+        .sort((a, b) => {
+          if (currentSort === 'price-desc') return b.priceNum - a.priceNum;
+          if (currentSort === 'abv-desc') {
+            if (a.abvNum == null && b.abvNum == null) return a.priceNum - b.priceNum;
+            if (a.abvNum == null) return 1;
+            if (b.abvNum == null) return -1;
+            return b.abvNum - a.abvNum || a.priceNum - b.priceNum;
+          }
+          if (currentSort === 'abv-asc') {
+            if (a.abvNum == null && b.abvNum == null) return a.priceNum - b.priceNum;
+            if (a.abvNum == null) return 1;
+            if (b.abvNum == null) return -1;
+            return a.abvNum - b.abvNum || a.priceNum - b.priceNum;
+          }
+          return a.priceNum - b.priceNum;
+        });
 
       pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${rawDrinks.length} beers & ciders`;
 
@@ -639,6 +679,11 @@
         radiusMiles = Number(btn.dataset.radius);
         renderNationalFinder();
       });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      renderTaps();
     });
 
     searchInput.addEventListener('input', renderTaps);

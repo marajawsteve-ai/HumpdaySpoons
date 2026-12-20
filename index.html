@@ -189,41 +189,10 @@
   </main>
 
   <script>
-    const BEER_REGEX = /(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|pale|hop|brewdog|guinness|ruddles|doom|abbot|stella|madri|corona|peroni|leffe|punk|elvis|hazy|neipa|moretti|carling|coors|fosters|shipyard|camden|beavertown|neck oil|ghost ship|tribute|proper job|jaipur|wainwright|hobgoblin|pedigree|kopparberg|old mout|strongbow|thatchers)/i;
-    const ALE_STYLE_REGEX = /(ale|bitter|stout|porter|mild|esb|ipa|cask|best|ruby|golden|amber|dark|brown)/i;
-    const EXCLUDE_GUEST_REGEX = /(lager|pilsner|cider|wine|gin|vodka|rum|whisky|whiskey|cocktail|prosecco|champagne|soft drink|cola|pepsi|lemonade|coffee|tea|water|juice|low alcohol|alcohol free|0\.0%|brewdog|guinness|stella|madri|peroni|carlsberg|moretti|corona|leffe|newcastle brown)/i;
+    const NON_BEER_REGEX = /\b(wine|gin|vodka|rum|whisky|whiskey|bourbon|scotch|brandy|cognac|tequila|liqueur|spirit|cocktail|spritz|prosecco|champagne|port|sherry|vermouth|aperitif|mixer|soft drink|soda|cola|pepsi|tonic|lemonade|juice|coffee|tea|water|shot|sambuca|jager|baileys|malibu|pimms|aperol|campari|martini|seltzer|alcopop|vk|wkd|smirnoff|gordon|bombay|bacardi|captain morgan|kraken|jack daniel|jameson|disaronno|archers|southern comfort|tia maria|cointreau|kahlua|pina colada|mojito|margarita|espresso martini|woo woo|sex on the beach|blue lagoon|pitcher)\b/i;
 
-    const TASTING_GUIDE = [
-      { match: /hazy jane/i, style: 'Hazy IPA', abv: '5.0%', desc: 'Unfiltered, juicy New England IPA packed with pineapple, mango, and stone fruit with low bitterness.' },
-      { match: /punk ipa/i, style: 'Craft IPA', abv: '5.2%', desc: 'Punchy tropical fruit, grapefruit, and pineapple notes backed by a crisp, spiky hop bitterness.' },
-      { match: /elvis juice/i, style: 'Grapefruit IPA', abv: '6.5%', desc: 'Zesty, hop-forward IPA loaded with bitter pink grapefruit, blood orange, and pine.' },
-      { match: /bravehop/i, style: 'Session IPA', abv: '4.0%', desc: 'Bright, citrusy Scottish session IPA bursting with grapefruit, lemon, and tropical hops.' },
-      { match: /ruddles best/i, style: 'Traditional Bitter', abv: '3.7%', desc: 'Smooth, light-bodied session bitter with gentle malty sweetness and subtle floral hops.' },
-      { match: /abbot ale/i, style: 'Premium Amber Ale', abv: '5.0%', desc: 'Rich, full-bodied malty ale with fruity berry notes and a balanced, hoppy finish.' },
-      { match: /doom bar/i, style: 'Amber Ale', abv: '4.0%', desc: 'Balanced Cornish amber ale with roasted malt, sweet resinous hops, and a dry finish.' },
-      { match: /newcastle brown/i, style: 'Brown Ale', abv: '4.7%', desc: 'Classic smooth brown ale with toasted caramel, nutty malt, and a mild, slightly sweet finish.' },
-      { match: /leffe blonde/i, style: 'Belgian Blonde Ale', abv: '6.6%', desc: 'Smooth, full-bodied abbey beer with subtle notes of vanilla, clove, and soft citrus.' },
-      { match: /carlsberg pilsner/i, style: 'Danish Pilsner', abv: '3.4%', desc: 'Light, crisp, and refreshing pilsner with delicate malty notes and a clean hop bitterness.' },
-      { match: /madri/i, style: 'Mediterranean Lager', abv: '4.6%', desc: 'Crisp, clean, and refreshing golden lager with light malty sweetness and a smooth finish.' },
-      { match: /peroni/i, style: 'Italian Lager', abv: '5.0%', desc: 'Crisp, dry, and refreshing pale lager with subtle citrus aroma and a clean finish.' },
-      { match: /stella.*unfiltered/i, style: 'Unfiltered Lager', abv: '5.0%', desc: 'Naturally hazy, fuller-bodied Belgian lager with rich malted barley and crisp Saaz hops.' },
-      { match: /stella/i, style: 'Belgian Lager', abv: '4.6%', desc: 'Crisp, clean continental lager with a distinctive floral hop bitterness.' },
-      { match: /stowford press/i, style: 'Medium-Dry Cider', abv: '4.5%', desc: 'Crisp Herefordshire apple cider with a refreshing, balanced medium-dry finish.' },
-      { match: /lilleys.*apples.*pears/i, style: 'Fruit Cider', abv: '5.2%', desc: 'Juicy, easy-drinking blend of crisp Somerset apples and sweet, refreshing pears.' },
-      { match: /guinness/i, style: 'Irish Dry Stout', abv: '4.2%', desc: 'Velvety, creamy stout with roasted barley, dark coffee, and bittersweet chocolate notes.' }
-    ];
+    const BEER_REGEX = /\b(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|cyder|mild|esb|brewdog|guinness|ruddles|doom bar|abbot|stella|madri|corona|peroni|leffe|moretti|carling|coors|fosters|shipyard|camden|beavertown|neck oil|ghost ship|tribute|proper job|jaipur|wainwright|hobgoblin|pedigree|kopparberg|old mout|strongbow|thatchers|stowford|lilleys|bulmers|magners|aspall|inch'?s|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados)\b/i;
 
-    function inferStyleInfo(name) {
-      if (/hazy|neipa|juicy/i.test(name)) return { style: 'Hazy IPA', desc: 'Unfiltered, juicy hop-forward ale with tropical fruit notes and soft bitterness.' };
-      if (/session ipa/i.test(name)) return { style: 'Session IPA', desc: 'Lighter-bodied, crisp IPA with bright citrus and floral hop character.' };
-      if (/ipa/i.test(name)) return { style: 'IPA', desc: 'Hop-forward India Pale Ale with citrus, pine, and a crisp bitter finish.' };
-      if (/pale/i.test(name)) return { style: 'Pale Ale', desc: 'Balanced, golden pale ale with light malt sweetness and refreshing citrus hops.' };
-      if (/stout/i.test(name)) return { style: 'Stout', desc: 'Dark, rich stout with roasted malt, coffee, and dark chocolate notes.' };
-      if (/porter/i.test(name)) return { style: 'Porter', desc: 'Smooth dark ale with toasted malt, caramel, and subtle cocoa richness.' };
-      if (/golden|blonde/i.test(name)) return { style: 'Golden Ale', desc: 'Crisp, refreshing light-coloured ale with gentle fruity hops.' };
-      if (/amber|ruby|red/i.test(name)) return { style: 'Amber Ale', desc: 'Malty, copper-coloured ale with caramel sweetness and balanced hops.' };
-      if (/bitter|best/i.test(name)) return { style: 'Traditional Bitter', desc: 'Classic British cask bitter with biscuity malt and earthy hop balance.' };
-      if (/pilsner/i.test(name)) return { style: 'Pilsner', desc: 'Crisp, clean golden lager with a snappy, floral hop finish.' };
-      if (/lager/i.test(name)) return { style: 'Lager', desc: 'Clean, chilled, and refreshing golden lager.' };
-      if (/cider/i.test(name)) return { style: 'Cider', desc: 'Crisp, fruity orchard cider with a refreshing finish.' };
-      if (/ale/i.test(name)) return { style: 'Real Ale', desc: 'Traditional
+    const REAL_ALE_STYLE_REGEX = /\b(real ale|cask ale|golden ale|amber ale|dark ale|ruby ale|brown ale|pale ale|blonde ale|red ale|session ale|craft ale|traditional bitter|best bitter|bitter|stout|porter|mild|esb|ipa|session ipa|hazy ipa|ale)\b/i;
+
+    const EXCLUDE_GUEST_REGEX = /\b(lager|pilsner|cider|cyder|low alcohol|alcohol free|0\.0%|non-alcoholic|bre

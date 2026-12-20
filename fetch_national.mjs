@@ -9,7 +9,6 @@ const NON_BEER_REGEX = /\b(wine|gin|vodka|rum|whisky|whiskey|bourbon|scotch|bran
 
 const BEER_REGEX = /\b(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|cyder|mild|esb|brewdog|guinness|ruddles|doom bar|abbot|stella|madri|corona|peroni|leffe|moretti|carling|coors|fosters|shipyard|camden|beavertown|neck oil|ghost ship|tribute|proper job|jaipur|wainwright|hobgoblin|pedigree|kopparberg|old mout|strongbow|thatchers|stowford|lilleys|bulmers|magners|aspall|inch'?s|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados)\b/i;
 
-// Fallback ABVs for common national draught drinks to ensure accurate half-pint -> pint conversion
 const KNOWN_ABV = [
   [/punk ipa/i, 5.2], [/hazy jane/i, 5.0], [/elvis juice/i, 6.5], [/ruddles best/i, 3.7],
   [/abbot ale/i, 5.0], [/doom bar/i, 4.0], [/guinness/i, 4.2], [/madri/i, 4.6],
@@ -47,6 +46,45 @@ function toPintPrice(drink, abv) {
     }
   }
   return Math.round(price * 100) / 100;
+}
+
+async function fillMissingCoords(pubs) {
+  const missingIndices = [];
+  for (let i = 0; i < pubs.length; i++) {
+    const [, postcode, lat, lng] = pubs[i];
+    if ((!lat || !lng) && postcode) missingIndices.push(i);
+  }
+  if (!missingIndices.length) return;
+
+  console.log(`Looking up coordinates for ${missingIndices.length} pubs via postcodes.io...`);
+  let resolved = 0;
+
+  for (let i = 0; i < missingIndices.length; i += 100) {
+    const chunk = missingIndices.slice(i, i + 100);
+    try {
+      const res = await fetch('https://api.postcodes.io/postcodes?filter=postcode,longitude,latitude', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ postcodes: chunk.map((idx) => pubs[idx][1]) })
+      });
+      const json = await res.json();
+      if (json.status === 200 && Array.isArray(json.result)) {
+        json.result.forEach((item, pos) => {
+          if (item?.result?.latitude && item?.result?.longitude) {
+            const pubIdx = chunk[pos];
+            pubs[pubIdx][2] = Math.round(item.result.latitude * 10000) / 10000;
+            pubs[pubIdx][3] = Math.round(item.result.longitude * 10000) / 10000;
+            resolved++;
+          }
+        });
+      }
+    } catch (err) {
+      console.warn(`Postcode batch ${i} failed: ${err.message}`);
+    }
+    await sleep(150);
+  }
+
+  console.log(`Resolved coordinates for ${resolved}/${missingIndices.length} pubs.`);
 }
 
 async function run() {
@@ -90,8 +128,12 @@ async function run() {
 
       const name = venue.name || venue.venueName || 'Wetherspoon Pub';
       const postcode = venue.address?.postcode || venue.postcode || '';
-      const lat = Number(venue.location?.latitude ?? venue.lat ?? venue.latitude ?? 0);
-      const lng = Number(venue.location?.longitude ?? venue.lng ?? venue.longitude ?? 0);
+      const lat = Number(
+        venue.location?.latitude ?? venue.address?.location?.latitude ?? venue.lat ?? venue.latitude ?? 0
+      );
+      const lng = Number(
+        venue.location?.longitude ?? venue.address?.location?.longitude ?? venue.lng ?? venue.longitude ?? 0
+      );
 
       const pubIdx = pubs.length;
       pubs.push([
@@ -102,7 +144,6 @@ async function run() {
       ]);
       successCount++;
 
-      // Deduplicate drink names per pub, keeping single-serve pint
       const perPub = new Map();
       for (const d of res.drinks) {
         const dName = (d.name || d.title || d.displayName || '').trim();
@@ -134,7 +175,9 @@ async function run() {
     await sleep(BATCH_DELAY_MS);
   }
 
-  // Sort every drink's list cheapest-first
+  // Backfill any missing lat/lng coordinates from pub postcodes
+  await fillMissingCoords(pubs);
+
   const drinks = {};
   const sortedNames = [...drinksMap.keys()].sort((a, b) => a.localeCompare(b));
   for (const name of sortedNames) {

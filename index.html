@@ -281,6 +281,9 @@
           <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
         </div>
         <div class="toolbar-right">
+          <select id="styleSelect" class="sort-select" aria-label="Filter by beer style">
+            <option value="all">All Styles</option>
+          </select>
           <select id="sortSelect" class="sort-select" aria-label="Sort drinks">
             <option value="price-asc">Price: Low → High</option>
             <option value="price-desc">Price: High → Low</option>
@@ -289,7 +292,7 @@
             <option value="name-asc">Name: A → Z</option>
             <option value="name-desc">Name: Z → A</option>
           </select>
-          <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 190px; padding: 7px 10px; font-size: 0.88rem;" />
+          <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 180px; padding: 7px 10px; font-size: 0.88rem;" />
         </div>
       </div>
 
@@ -372,6 +375,7 @@
     let pubTapsByIdx = [];
     let selectedPubIdx = 0;
     let currentFilter = 'beers';
+    let currentStyle = 'all';
     let currentSort = 'price-asc';
     let userCoords = null;
 
@@ -383,6 +387,7 @@
     const tapGrid = document.getElementById('tapGrid');
     const pubMeta = document.getElementById('pubMeta');
     const searchInput = document.getElementById('searchInput');
+    const styleSelect = document.getElementById('styleSelect');
     const sortSelect = document.getElementById('sortSelect');
 
     const tapsView = document.getElementById('tapsView');
@@ -411,7 +416,7 @@
       const abvVal = ai.abv || guide?.abv || '';
       const parsedAbv = parseFloat(abvVal);
       const abvNum = Number.isNaN(parsedAbv) ? null : parsedAbv;
-      const style = ai.style || guide?.style || inferred.style || '';
+      const style = (ai.style || guide?.style || inferred.style || '').trim();
       const description = ai.desc || guide?.desc || inferred.desc || '';
       const nameAndStyle = `${name} ${style}`;
 
@@ -456,12 +461,29 @@
       }
 
       const rawDrinks = pubTapsByIdx[pub.idx] || [];
+      const tabDrinks = rawDrinks
+        .map(enrichDrink)
+        .filter((d) => currentFilter !== 'guests' || d.isGuestAle);
+
+      // Populate Style dropdown dynamically from available styles at this pub
+      const styles = [...new Set(tabDrinks.map((d) => d.style).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+
+      if (currentStyle !== 'all' && !styles.includes(currentStyle)) {
+        currentStyle = 'all';
+      }
+
+      styleSelect.innerHTML = [
+        `<option value="all">All Styles</option>`,
+        ...styles.map((s) => `<option value="${s.replace(/"/g, '&quot;')}">${s}</option>`)
+      ].join('');
+      styleSelect.value = currentStyle;
+
       const query = searchInput.value.trim().toLowerCase();
 
-      const drinks = rawDrinks
-        .map(enrichDrink)
+      const drinks = tabDrinks
         .filter((d) => {
-          if (currentFilter === 'guests' && !d.isGuestAle) return false;
+          if (currentStyle !== 'all' && d.style !== currentStyle) return false;
           if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
           return true;
         })
@@ -487,7 +509,7 @@
       pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${rawDrinks.length} beers & ciders`;
 
       if (!drinks.length) {
-        tapGrid.innerHTML = `<div class="empty">No matching beers found. Try switching to <strong>Beers, Ales & Ciders</strong> or clearing your search.</div>`;
+        tapGrid.innerHTML = `<div class="empty">No matching beers found. Try setting <strong>All Styles</strong> or clearing your search.</div>`;
         return;
       }
 
@@ -683,6 +705,11 @@
         radiusMiles = Number(btn.dataset.radius);
         renderNationalFinder();
       });
+    });
+
+    styleSelect.addEventListener('change', () => {
+      currentStyle = styleSelect.value;
+      renderTaps();
     });
 
     sortSelect.addEventListener('change', () => {

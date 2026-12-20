@@ -297,8 +297,24 @@
         return;
       }
 
-      const query = searchInput.value.trim().toLowerCase();
-      const drinks = (pub.taps || []).map(normalizeDrink).filter((d) => {
+// Group duplicates by drink name and pick the Pint (highest units under 5.5 / £9)
+const grouped = new Map();
+for (const raw of (pub.taps || [])) {
+  const key = (raw.name || raw.title || raw.displayName || '').trim().toLowerCase();
+  if (!key) continue;
+  if (!grouped.has(key)) grouped.set(key, []);
+  grouped.get(key).push(raw);
+}
+
+const dedupedRaw = [...grouped.values()].map((items) => {
+  if (items.length === 1) return items[0];
+  const singleServes = items.filter((i) => (i.units ?? 0) <= 5.5 && (i.price ?? 0) <= 9);
+  const pool = singleServes.length ? singleServes : items;
+  return pool.sort((a, b) => (b.units ?? b.price ?? 0) - (a.units ?? a.price ?? 0))[0];
+});
+
+const query = searchInput.value.trim().toLowerCase();
+const drinks = dedupedRaw.map(normalizeDrink).filter((d) => {
         if (currentFilter === 'beers' && !d.isBeer) return false;
         if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
         return true;

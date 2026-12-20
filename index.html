@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpoonsTap — Live Wetherspoon Tap Board</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #19222b;
+      --card-hover: #212d38;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a3642;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #1a242f, #111820);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    .brand { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    h1 { font-size: 1.5rem; color: var(--accent); letter-spacing: -0.5px; }
+    .status-pill {
+      font-size: 0.78rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    @media (max-width: 600px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls input { grid-column: 1 / -1; }
+    }
+    input, select, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    button.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    button.primary:hover { background: #fbbf24; }
+    button:hover { background: var(--card-hover); }
+
+    .pub-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 8px;
+      scrollbar-width: thin;
+    }
+    .pub-chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .pub-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0;
+    }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .beer-name { font-weight: 700; font-size: 1rem; }
+    .price { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .desc { font-size: 0.85rem; color: var(--muted); }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <h1>🍺 SpoonsTap</h1>
+        <span id="statusPill" class="status-pill">Loading live data…</span>
+      </div>
+      <div class="controls">
+        <input id="postcodeInput" type="text" placeholder="Enter UK postcode (e.g. GU51 4BX)" />
+        <button id="postcodeBtn" class="primary">Find Nearest</button>
+        <button id="gpsBtn">📍 Use GPS</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="pubBar" class="pub-bar"></div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="beers">Beers, Ales & IPAs</button>
+        <button class="filter-btn" data-filter="all">All Drinks</button>
+      </div>
+      <input id="searchInput" type="text" placeholder="Search taps…" style="min-width: 180px;" />
+    </div>
+
+    <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
+    <div id="tapGrid" class="grid"></div>
+  </main>
+
+  <script>
+    const BEER_REGEX = /(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|pale|hop|brewdog|guinness|ruddles|doom|abbot|stella|madri|corona|peroni|leffe|punk|elvis|hazy|neipa)/i;
+
+    let pubs = [];
+    let selectedPubId = null;
+    let currentFilter = 'beers';
+
+    const statusPill = document.getElementById('statusPill');
+    const pubBar = document.getElementById('pubBar');
+    const tapGrid = document.getElementById('tapGrid');
+    const pubMeta = document.getElementById('pubMeta');
+    const searchInput = document.getElementById('searchInput');
+
+    function haversineMiles(lat1, lon1, lat2, lon2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 3958.8;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatPrice(item) {
+      const p = item.price ?? item.priceValue ?? item.prices?.[0]?.price ?? null;
+      if (p === null || p === undefined || p === '') return '';
+      const num = Number(p);
+      if (Number.isNaN(num)) return String(p);
+      return `£${(num > 50 ? num / 100 : num).toFixed(2)}`;
+    }
+
+    function normalizeDrink(d) {
+      const name = d.name || d.title || d.displayName || 'Unknown Drink';
+      const category = d.category || d.categoryName || d.section || d.type || '';
+      const description = d.description || d.summary || '';
+      const abv = d.abv ? `${d.abv}% ABV` : '';
+      const price = formatPrice(d);
+      const isBeer = BEER_REGEX.test(`${name} ${category} ${description}`);
+      return { name, category, description, abv, price, isBeer };
+    }
+
+    function renderPubBar() {
+      pubBar.innerHTML = pubs.map((p) => {
+        const dist = p._distance != null ? ` (${p._distance.toFixed(1)} mi)` : '';
+        const active = p.id === selectedPubId ? 'active' : '';
+        return `<button class="pub-chip ${active}" data-id="${p.id}">${p.name}${dist}</button>`;
+      }).join('');
+
+      pubBar.querySelectorAll('.pub-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPubId = btn.dataset.id;
+          renderPubBar();
+          renderTaps();
+        });
+      });
+    }
+
+    function renderTaps() {
+      const pub = pubs.find((p) => String(p.id) === String(selectedPubId));
+      if (!pub) {
+        tapGrid.innerHTML = `<div class="empty">No pub data found in <code>data/taps.json</code>.</div>`;
+        return;
+      }
+
+      const query = searchInput.value.trim().toLowerCase();
+      const drinks = (pub.taps || []).map(normalizeDrink).filter((d) => {
+        if (currentFilter === 'beers' && !d.isBeer) return false;
+        if (query && !`${d.name} ${d.category} ${d.description}`.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${(pub.taps || []).length} live items`;
+
+      if (!drinks.length) {
+        tapGrid.innerHTML = `<div class="empty">No matching drinks found. Try switching to <strong>All Drinks</strong> or clearing your search.</div>`;
+        return;
+      }
+
+      tapGrid.innerHTML = drinks.map((d) => `
+        <article class="card">
+          <div>
+            <div class="card-head">
+              <div class="beer-name">${d.name}</div>
+              ${d.price ? `<div class="price">${d.price}</div>` : ''}
+            </div>
+            ${d.description ? `<p class="desc" style="margin-top:6px;">${d.description}</p>` : ''}
+          </div>
+          <div class="meta">
+            ${d.category ? `<span class="badge">${d.category}</span>` : ''}
+            ${d.abv ? `<span class="badge">${d.abv}</span>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function sortPubsByCoords(lat, lng) {
+      pubs.forEach((p) => {
+        p._distance = (p.lat && p.lng) ? haversineMiles(lat, lng, Number(p.lat), Number(p.lng)) : null;
+      });
+      pubs.sort((a, b) => (a._distance ?? 9999) - (b._distance ?? 9999));
+      selectedPubId = String(pubs[0]?.id ?? '');
+      renderPubBar();
+      renderTaps();
+    }
+
+    document.getElementById('postcodeBtn').addEventListener('click', async () => {
+      const pc = document.getElementById('postcodeInput').value.trim();
+      if (!pc) return;
+      try {
+        const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(pc)}`);
+        const json = await res.json();
+        if (json.status !== 200) throw new Error('Invalid postcode');
+        sortPubsByCoords(json.result.latitude, json.result.longitude);
+      } catch {
+        alert('Could not find that UK postcode. Please check and try again.');
+      }
+    });
+
+    document.getElementById('gpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return alert('Geolocation is not supported on this device.');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => sortPubsByCoords(pos.coords.latitude, pos.coords.longitude),
+        () => alert('Unable to get your location. Please allow location access or enter a postcode.')
+      );
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTaps();
+      });
+    });
+
+    searchInput.addEventListener('input', renderTaps);
+
+    async function init() {
+      try {
+        const res = await fetch('./data/taps.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        pubs = data.pubs || [];
+        selectedPubId = String(pubs[0]?.id ?? '');
+        const updated = data.last_updated ? new Date(data.last_updated).toLocaleString('en-GB') : 'Unknown';
+        statusPill.textContent = `Live • Updated ${updated}`;
+        renderPubBar();
+        renderTaps();
+      } catch (err) {
+        statusPill.textContent = 'Error loading data/taps.json';
+        tapGrid.innerHTML = `<div class="empty">Could not load <code>./data/taps.json</code> (${err.message}).</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

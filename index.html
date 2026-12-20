@@ -260,7 +260,6 @@
       const name = (d.name || d.title || d.displayName || 'Unknown Drink').trim();
       const rawCategory = d.category || d.categoryName || d.section || d.type || '';
       const rawDesc = d.description || d.summary || '';
-      const price = formatPrice(d);
 
       const ai = descriptions[name] || {};
       const guide = TASTING_GUIDE.find((g) => g.match.test(name));
@@ -271,6 +270,18 @@
       const description = rawDesc || ai.desc || guide?.desc || inferred.desc;
       const isBeer = BEER_REGEX.test(`${name} ${style} ${description}`);
 
+      // Detect half-pint (284ml = 50% of a 568ml pint) and convert to Pint price
+      let rawPrice = d.price ?? d.priceValue ?? d.prices?.[0]?.price ?? null;
+      const abvNum = parseFloat(abvVal);
+      if (isBeer && rawPrice != null && d.units && !Number.isNaN(abvNum) && abvNum > 0) {
+        const expectedPintUnits = abvNum * 0.568;
+        const ratio = d.units / expectedPintUnits;
+        if (ratio >= 0.44 && ratio <= 0.54) {
+          rawPrice = Number(rawPrice) * 2;
+        }
+      }
+
+      const price = formatPrice({ price: rawPrice });
       return { name, style, description, abv: abvVal ? `${abvVal.replace(/%$/, '')}% ABV` : '', price, isBeer };
     }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpoonsTap — Live Wetherspoon Tap Board & UK Cheapest Pint Finder</title>
+  <title>SpoonsTap — UK Wetherspoon Tap Board & Cheapest Pint Finder</title>
   <style>
     :root {
       --bg: #0f1419;
@@ -68,7 +68,6 @@
     button.primary:hover { background: #fbbf24; }
     button:hover { background: var(--card-hover); }
 
-    /* Top-level mode tabs */
     .mode-tabs {
       display: flex;
       gap: 8px;
@@ -175,7 +174,6 @@
       border: 1px dashed var(--border);
     }
 
-    /* Cheapest Pint Finder styles */
     .hidden { display: none !important; }
     .finder-search-row {
       display: flex;
@@ -245,10 +243,10 @@
     <div class="container">
       <div class="brand">
         <h1>🍺 SpoonsTap</h1>
-        <span id="statusPill" class="status-pill">Loading live data…</span>
+        <span id="statusPill" class="status-pill">Loading UK data…</span>
       </div>
       <div class="controls">
-        <input id="postcodeInput" type="text" placeholder="Enter UK postcode (e.g. GU51 4BX)" />
+        <input id="postcodeInput" type="text" placeholder="Enter UK postcode (e.g. GU51 1ER)" />
         <button id="postcodeBtn" class="primary">Find Nearest</button>
         <button id="gpsBtn">📍 Use GPS</button>
       </div>
@@ -267,9 +265,8 @@
 
       <div class="toolbar">
         <div class="filter-group">
-          <button class="filter-btn active" data-filter="beers">Beers, Ales & IPAs</button>
+          <button class="filter-btn active" data-filter="beers">Beers, Ales & Ciders</button>
           <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
-          <button class="filter-btn" data-filter="all">All Drinks</button>
         </div>
         <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
       </div>
@@ -297,10 +294,6 @@
   </main>
 
   <script>
-    const NON_BEER_REGEX = /\b(wine|gin|vodka|rum|whisky|whiskey|bourbon|scotch|brandy|cognac|tequila|liqueur|spirit|cocktail|spritz|prosecco|champagne|port|sherry|vermouth|aperitif|mixer|soft drink|soda|cola|pepsi|tonic|lemonade|juice|coffee|tea|water|shot|sambuca|jager|baileys|malibu|pimms|aperol|campari|martini|seltzer|alcopop|vk|wkd|smirnoff|gordon|bombay|bacardi|captain morgan|kraken|jack daniel|jameson|disaronno|archers|southern comfort|tia maria|cointreau|kahlua|pina colada|mojito|margarita|espresso martini|woo woo|sex on the beach|blue lagoon|pitcher)\b/i;
-
-    const BEER_REGEX = /\b(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|cyder|mild|esb|brewdog|guinness|ruddles|doom bar|abbot|stella|madri|corona|peroni|leffe|moretti|carling|coors|fosters|shipyard|camden|beavertown|neck oil|ghost ship|tribute|proper job|jaipur|wainwright|hobgoblin|pedigree|kopparberg|old mout|strongbow|thatchers|stowford|lilleys|bulmers|magners|aspall|inch'?s|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados)\b/i;
-
     const REAL_ALE_STYLE_REGEX = /\b(real ale|cask ale|golden ale|amber ale|dark ale|ruby ale|brown ale|pale ale|blonde ale|red ale|session ale|craft ale|traditional bitter|best bitter|bitter|stout|porter|mild|esb|ipa|session ipa|hazy ipa|ale)\b/i;
 
     const EXCLUDE_GUEST_REGEX = /\b(lager|pilsner|cider|cyder|low alcohol|alcohol free|0\.0%|non-alcoholic|brewdog|guinness|stella|madri|peroni|carlsberg|moretti|corona|leffe|newcastle brown|carling|coors|fosters|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados|kopparberg|strongbow|stowford|thatchers|bulmers|magners|old mout|aspall|lilleys|inch'?s)\b/i;
@@ -348,14 +341,14 @@
       return { style: '', desc: '' };
     }
 
-    let pubs = [];
+    let nationalData = null;
     let descriptions = {};
-    let selectedPubId = null;
+    let pubs = [];
+    let pubTapsByIdx = [];
+    let selectedPubIdx = 0;
     let currentFilter = 'beers';
     let userCoords = null;
 
-    // National finder state
-    let nationalData = null;
     let selectedNationalDrink = null;
     let radiusMiles = 0;
 
@@ -382,60 +375,44 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function formatPrice(item) {
-      const p = item.price ?? item.priceValue ?? item.prices?.[0]?.price ?? null;
-      if (p === null || p === undefined || p === '') return '';
-      const num = Number(p);
-      if (Number.isNaN(num)) return String(p);
-      return `£${(num > 50 ? num / 100 : num).toFixed(2)}`;
-    }
-
-    function normalizeDrink(d) {
-      const name = (d.name || d.title || d.displayName || 'Unknown Drink').trim();
-      const rawCategory = d.category || d.categoryName || d.section || d.type || '';
-      const rawDesc = d.description || d.summary || '';
-
+    function enrichDrink(item) {
+      const name = item.name;
       const ai = descriptions[name] || {};
       const guide = TASTING_GUIDE.find((g) => g.match.test(name));
       const inferred = inferStyleInfo(name);
 
-      const abvVal = d.abv ? `${d.abv}%` : (ai.abv || guide?.abv || '');
-      const style = ai.style || guide?.style || inferred.style || rawCategory;
-      const description = rawDesc || ai.desc || guide?.desc || inferred.desc;
-
+      const abvVal = ai.abv || guide?.abv || '';
+      const style = ai.style || guide?.style || inferred.style || '';
+      const description = ai.desc || guide?.desc || inferred.desc || '';
       const nameAndStyle = `${name} ${style}`;
-      const isNonBeer = NON_BEER_REGEX.test(nameAndStyle);
-      const isBeer = !isNonBeer && BEER_REGEX.test(nameAndStyle);
-
-      let rawPrice = d.price ?? d.priceValue ?? d.prices?.[0]?.price ?? null;
-      const abvNum = parseFloat(abvVal);
-      if (isBeer && rawPrice != null && d.units && !Number.isNaN(abvNum) && abvNum > 0) {
-        const expectedPintUnits = abvNum * 0.568;
-        const ratio = d.units / expectedPintUnits;
-        if (ratio >= 0.44 && ratio <= 0.54) {
-          rawPrice = Number(rawPrice) * 2;
-        }
-      }
 
       const isGuestAle =
-        !isNonBeer &&
         !EXCLUDE_GUEST_REGEX.test(nameAndStyle) &&
-        REAL_ALE_STYLE_REGEX.test(style || name);
+        (REAL_ALE_STYLE_REGEX.test(style || name) || name.includes(' - '));
 
-      const price = formatPrice({ price: rawPrice });
-      return { name, style, description, abv: abvVal ? `${abvVal.replace(/%$/, '')}% ABV` : '', price, isBeer, isGuestAle };
+      return {
+        name,
+        style,
+        description,
+        abv: abvVal ? `${abvVal.replace(/%$/, '')}% ABV` : '',
+        price: `£${Number(item.price).toFixed(2)}`,
+        priceNum: Number(item.price),
+        isGuestAle
+      };
     }
 
     function renderPubBar() {
-      pubBar.innerHTML = pubs.map((p) => {
+      // Show the top 15 pubs (closest 15 once location is set)
+      const visiblePubs = pubs.slice(0, 15);
+      pubBar.innerHTML = visiblePubs.map((p) => {
         const dist = p._distance != null ? ` (${p._distance.toFixed(1)} mi)` : '';
-        const active = String(p.id) === String(selectedPubId) ? 'active' : '';
-        return `<button class="pub-chip ${active}" data-id="${p.id}">${p.name}${dist}</button>`;
+        const active = p.idx === selectedPubIdx ? 'active' : '';
+        return `<button class="pub-chip ${active}" data-idx="${p.idx}">${p.name}${dist}</button>`;
       }).join('');
 
       pubBar.querySelectorAll('.pub-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectedPubId = btn.dataset.id;
+          selectedPubIdx = Number(btn.dataset.idx);
           renderPubBar();
           renderTaps();
         });
@@ -443,39 +420,29 @@
     }
 
     function renderTaps() {
-      const pub = pubs.find((p) => String(p.id) === String(selectedPubId));
+      const pub = pubs.find((p) => p.idx === selectedPubIdx);
       if (!pub) {
-        tapGrid.innerHTML = `<div class="empty">No pub data found in <code>data/taps.json</code>.</div>`;
+        tapGrid.innerHTML = `<div class="empty">No pub data loaded.</div>`;
         return;
       }
 
-      const grouped = new Map();
-      for (const raw of (pub.taps || [])) {
-        const key = (raw.name || raw.title || raw.displayName || '').trim().toLowerCase();
-        if (!key) continue;
-        if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key).push(raw);
-      }
-
-      const dedupedRaw = [...grouped.values()].map((items) => {
-        if (items.length === 1) return items[0];
-        const singleServes = items.filter((i) => (i.units ?? 0) <= 5.5 && (i.price ?? 0) <= 9);
-        const pool = singleServes.length ? singleServes : items;
-        return pool.sort((a, b) => (b.units ?? b.price ?? 0) - (a.units ?? a.price ?? 0))[0];
-      });
-
+      const rawDrinks = pubTapsByIdx[pub.idx] || [];
       const query = searchInput.value.trim().toLowerCase();
-      const drinks = dedupedRaw.map(normalizeDrink).filter((d) => {
-        if (currentFilter === 'beers' && !d.isBeer) return false;
-        if (currentFilter === 'guests' && !d.isGuestAle) return false;
-        if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
-        return true;
-      });
 
-      pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${(pub.taps || []).length} live items`;
+      const drinks = rawDrinks
+        .map(enrichDrink)
+        .filter((d) => {
+          if (currentFilter === 'guests' && !d.isGuestAle) return false;
+          if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
+          return true;
+        })
+        .sort((a, b) => a.priceNum - b.priceNum);
+
+      const locationHint = userCoords ? '' : ' • Enter your postcode or tap Use GPS above to find your nearest pubs';
+      pubMeta.textContent = `${pub.name}${pub.postcode ? ' • ' + pub.postcode : ''} — Showing ${drinks.length} of ${rawDrinks.length} beers & ciders${locationHint}`;
 
       if (!drinks.length) {
-        tapGrid.innerHTML = `<div class="empty">No matching drinks found. Try switching to <strong>All Drinks</strong> or clearing your search.</div>`;
+        tapGrid.innerHTML = `<div class="empty">No matching beers found. Try switching to <strong>Beers, Ales & Ciders</strong> or clearing your search.</div>`;
         return;
       }
 
@@ -484,7 +451,7 @@
           <div>
             <div class="card-head">
               <div class="beer-name">${d.name}</div>
-              ${d.price ? `<div class="price">${d.price}</div>` : ''}
+              <div class="price">${d.price}</div>
             </div>
             <div class="meta">
               ${d.style ? `<span class="badge-style">${d.style}</span>` : ''}
@@ -497,35 +464,6 @@
     }
 
     // --- UK CHEAPEST PINT FINDER ---
-    async function loadNationalData() {
-      if (nationalData) {
-        renderNationalFinder();
-        return;
-      }
-      nationalMeta.textContent = 'Loading UK-wide price index…';
-      leaderboard.innerHTML = '';
-      try {
-        const res = await fetch('./data/national_prices.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        nationalData = await res.json();
-        const availableNames = Object.keys(nationalData.drinks || {});
-        selectedNationalDrink =
-          POPULAR_BEERS.find((b) => nationalData.drinks[b]) ||
-          availableNames.find((n) => /punk ipa/i.test(n)) ||
-          availableNames[0] ||
-          null;
-        renderNationalFinder();
-      } catch {
-        nationalMeta.textContent = '';
-        leaderboard.innerHTML = `
-          <div class="empty">
-            <strong>UK National Price Index not built yet.</strong><br/>
-            Go to your GitHub repo → <strong>Actions</strong> → <strong>Update UK National Pint Prices</strong> → click <strong>Run workflow</strong>. Once it finishes (~3 mins), refresh this tab.
-          </div>
-        `;
-      }
-    }
-
     function renderNationalFinder() {
       if (!nationalData) return;
       const allDrinkNames = Object.keys(nationalData.drinks || {});
@@ -615,50 +553,17 @@
     }
 
     // --- POSTCODE & GPS LOCATION ---
-    async function ensurePubCoords() {
-      const missing = pubs.filter((p) => {
-        const lat = p.lat ?? p.latitude ?? p.location?.latitude;
-        const lng = p.lng ?? p.longitude ?? p.location?.longitude;
-        return (!lat || !lng) && p.postcode;
-      });
-      if (!missing.length) return;
-
-      try {
-        const res = await fetch('https://api.postcodes.io/postcodes', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ postcodes: missing.map((p) => p.postcode) })
-        });
-        const json = await res.json();
-        if (json.status === 200 && Array.isArray(json.result)) {
-          json.result.forEach((item, idx) => {
-            if (item.result) {
-              missing[idx].lat = item.result.latitude;
-              missing[idx].lng = item.result.longitude;
-            }
-          });
-        }
-      } catch {
-        // Ignore bulk lookup errors
-      }
-    }
-
-    async function applyUserCoords(lat, lng) {
+    function applyUserCoords(lat, lng) {
       userCoords = { lat, lng };
-      await ensurePubCoords();
-
       pubs.forEach((p) => {
-        const pLat = p.lat ?? p.latitude ?? p.location?.latitude;
-        const pLng = p.lng ?? p.longitude ?? p.location?.longitude;
-        p._distance = (pLat && pLng) ? haversineMiles(lat, lng, Number(pLat), Number(pLng)) : null;
+        p._distance = (p.lat && p.lng) ? haversineMiles(lat, lng, p.lat, p.lng) : null;
       });
-
       pubs.sort((a, b) => (a._distance ?? 9999) - (b._distance ?? 9999));
-      selectedPubId = String(pubs[0]?.id ?? '');
+      selectedPubIdx = pubs[0]?.idx ?? 0;
       renderPubBar();
       pubBar.scrollTo({ left: 0, behavior: 'smooth' });
       renderTaps();
-      if (nationalData) renderNationalFinder();
+      renderNationalFinder();
     }
 
     async function searchByPostcode() {
@@ -674,16 +579,15 @@
         let res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(clean)}`);
         let json = await res.json();
 
-        // Fallback to outward code (e.g. "GU51") if full postcode fails
         if (json.status !== 200) {
           res = await fetch(`https://api.postcodes.io/outcodes/${encodeURIComponent(clean)}`);
           json = await res.json();
         }
         if (json.status !== 200 || !json.result) throw new Error('Invalid postcode');
 
-        await applyUserCoords(json.result.latitude, json.result.longitude);
+        applyUserCoords(json.result.latitude, json.result.longitude);
       } catch {
-        alert('Could not find that UK postcode. Try a full postcode like GU51 4BX.');
+        alert('Could not find that UK postcode. Try a full postcode like GU51 1ER.');
       } finally {
         btn.textContent = 'Find Nearest';
         btn.disabled = false;
@@ -711,7 +615,7 @@
         if (mode === 'cheapest') {
           tapsView.classList.add('hidden');
           cheapestView.classList.remove('hidden');
-          loadNationalData();
+          renderNationalFinder();
         } else {
           cheapestView.classList.add('hidden');
           tapsView.classList.remove('hidden');
@@ -742,24 +646,54 @@
 
     async function init() {
       try {
-        const [tapsRes, descRes] = await Promise.all([
-          fetch('./data/taps.json', { cache: 'no-store' }),
+        const [natRes, descRes] = await Promise.all([
+          fetch('./data/national_prices.json', { cache: 'no-store' }),
           fetch('./data/descriptions.json', { cache: 'no-store' }).catch(() => null),
         ]);
-        if (!tapsRes.ok) throw new Error(`HTTP ${tapsRes.status}`);
-        const data = await tapsRes.json();
+        if (!natRes.ok) throw new Error(`HTTP ${natRes.status}`);
+        nationalData = await natRes.json();
         if (descRes && descRes.ok) {
           descriptions = await descRes.json();
         }
-        pubs = data.pubs || [];
-        selectedPubId = String(pubs[0]?.id ?? '');
-        const updated = data.last_updated ? new Date(data.last_updated).toLocaleString('en-GB') : 'Unknown';
-        statusPill.textContent = `Live • Updated ${updated}`;
+
+        // Build pub list & inverted tap index from national_prices.json
+        pubs = (nationalData.pubs || []).map(([name, postcode, lat, lng], idx) => ({
+          idx,
+          name,
+          postcode,
+          lat: lat ? Number(lat) : null,
+          lng: lng ? Number(lng) : null,
+          _distance: null
+        }));
+
+        pubTapsByIdx = Array.from({ length: pubs.length }, () => []);
+        for (const [drinkName, entries] of Object.entries(nationalData.drinks || {})) {
+          for (const [pubIdx, price] of entries) {
+            if (pubTapsByIdx[pubIdx]) {
+              pubTapsByIdx[pubIdx].push({ name: drinkName, price });
+            }
+          }
+        }
+
+        const availableNames = Object.keys(nationalData.drinks || {});
+        selectedNationalDrink =
+          POPULAR_BEERS.find((b) => nationalData.drinks[b]) ||
+          availableNames.find((n) => /punk ipa/i.test(n)) ||
+          availableNames[0] ||
+          null;
+
+        selectedPubIdx = pubs[0]?.idx ?? 0;
+        const updated = nationalData.last_updated
+          ? new Date(nationalData.last_updated).toLocaleString('en-GB')
+          : 'Unknown';
+        statusPill.textContent = `Live • ${pubs.length} UK Pubs • ${updated}`;
+
         renderPubBar();
         renderTaps();
+        renderNationalFinder();
       } catch (err) {
-        statusPill.textContent = 'Error loading data/taps.json';
-        tapGrid.innerHTML = `<div class="empty">Could not load <code>./data/taps.json</code> (${err.message}).</div>`;
+        statusPill.textContent = 'Error loading national_prices.json';
+        tapGrid.innerHTML = `<div class="empty">Could not load <code>./data/national_prices.json</code> (${err.message}). Make sure the <strong>Update UK National Pint Prices</strong> workflow has run at least once.</div>`;
       }
     }
 

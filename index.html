@@ -614,29 +614,85 @@
       }).join('');
     }
 
-    function applyUserCoords(lat, lng) {
-      userCoords = { lat, lng };
-      pubs.forEach((p) => {
-        p._distance = (p.lat && p.lng) ? haversineMiles(lat, lng, Number(p.lat), Number(p.lng)) : null;
+    // --- POSTCODE & GPS LOCATION ---
+    async function ensurePubCoords() {
+      const missing = pubs.filter((p) => {
+        const lat = p.lat ?? p.latitude ?? p.location?.latitude;
+        const lng = p.lng ?? p.longitude ?? p.location?.longitude;
+        return (!lat || !lng) && p.postcode;
       });
+      if (!missing.length) return;
+
+      try {
+        const res = await fetch('https://api.postcodes.io/postcodes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ postcodes: missing.map((p) => p.postcode) })
+        });
+        const json = await res.json();
+        if (json.status === 200 && Array.isArray(json.result)) {
+          json.result.forEach((item, idx) => {
+            if (item.result) {
+              missing[idx].lat = item.result.latitude;
+              missing[idx].lng = item.result.longitude;
+            }
+          });
+        }
+      } catch {
+        // Ignore bulk lookup errors
+      }
+    }
+
+    async function applyUserCoords(lat, lng) {
+      userCoords = { lat, lng };
+      await ensurePubCoords();
+
+      pubs.forEach((p) => {
+        const pLat = p.lat ?? p.latitude ?? p.location?.latitude;
+        const pLng = p.lng ?? p.longitude ?? p.location?.longitude;
+        p._distance = (pLat && pLng) ? haversineMiles(lat, lng, Number(pLat), Number(pLng)) : null;
+      });
+
       pubs.sort((a, b) => (a._distance ?? 9999) - (b._distance ?? 9999));
       selectedPubId = String(pubs[0]?.id ?? '');
       renderPubBar();
+      pubBar.scrollTo({ left: 0, behavior: 'smooth' });
       renderTaps();
       if (nationalData) renderNationalFinder();
     }
 
-    document.getElementById('postcodeBtn').addEventListener('click', async () => {
-      const pc = document.getElementById('postcodeInput').value.trim();
-      if (!pc) return;
+    async function searchByPostcode() {
+      const btn = document.getElementById('postcodeBtn');
+      const raw = document.getElementById('postcodeInput').value.trim();
+      if (!raw) return;
+
+      const clean = raw.replace(/\s+/g, '');
+      btn.textContent = 'Searching…';
+      btn.disabled = true;
+
       try {
-        const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(pc)}`);
-        const json = await res.json();
-        if (json.status !== 200) throw new Error('Invalid postcode');
-        applyUserCoords(json.result.latitude, json.result.longitude);
+        let res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(clean)}`);
+        let json = await res.json();
+
+        // Fallback to outward code (e.g. "GU51") if full postcode fails
+        if (json.status !== 200) {
+          res = await fetch(`https://api.postcodes.io/outcodes/${encodeURIComponent(clean)}`);
+          json = await res.json();
+        }
+        if (json.status !== 200 || !json.result) throw new Error('Invalid postcode');
+
+        await applyUserCoords(json.result.latitude, json.result.longitude);
       } catch {
-        alert('Could not find that UK postcode. Please check and try again.');
+        alert('Could not find that UK postcode. Try a full postcode like GU51 4BX.');
+      } finally {
+        btn.textContent = 'Find Nearest';
+        btn.disabled = false;
       }
+    }
+
+    document.getElementById('postcodeBtn').addEventListener('click', searchByPostcode);
+    document.getElementById('postcodeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchByPostcode();
     });
 
     document.getElementById('gpsBtn').addEventListener('click', () => {

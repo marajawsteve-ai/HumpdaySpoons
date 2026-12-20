@@ -1,1 +1,1172 @@
-{}
+{
+  "Stowford Press Apple cider": {
+    "style": "Medium Apple Cider",
+    "abv": "4.5%",
+    "desc": "A refreshing, crisp, and fruity medium cider crafted with completely British apples."
+  },
+  "Thornbridge Jaipur": {
+    "style": "IPA",
+    "abv": "5.9%",
+    "desc": "An iconic, punchy IPA bursting with citrus aromas, tropical fruit flavours, and a bitter finish."
+  },
+  "Worthington’s Creamflow": {
+    "style": "British Ale",
+    "abv": "3.6%",
+    "desc": "A smooth, traditional smooth-flow ale offering subtle maltiness and a velvety head."
+  },
+  "Greene King IPA": {
+    "style": "Session IPA",
+    "abv": "3.6%",
+    "desc": "A light, refreshing session ale featuring a delicate balance of hops and malt."
+  },
+  "Titanic - Plum Porter": {
+    "style": "Fruit Porter",
+    "abv": "4.9%",
+    "desc": "A rich, dark porter infused with sweet natural plums for a deliciously complex flavour."
+  },
+  "Greene King Abbot Ale": {
+    "style": "Strong Ale",
+    "abv": "5.0%",
+    "desc": "A full-bodied, rich ruby ale boasting a nutty malt character and sweet fruitiness."
+  },
+  "JW Lees - Plum Pudding": {
+    "style": "Winter Ale",
+    "abv": "4.2%",
+    "desc": "A festive, warming dark ale spiced with seasonal fruit flavours reminiscent of Christmas pudding."
+  },
+  "Healey's Flattler Still Cornish Cyder": {
+    "style": "Traditional Cider",
+    "abv": "5.0%",
+    "desc": "A traditional, uncarbonated Cornish cider delivering authentic, robust West Country apple flavours."
+  },
+  "Sharp’s Doom Bar": {
+    "style": "Amber Ale",
+    "abv": "4.0%",
+    "desc": "A balanced amber ale with subtle malt sweetness and a delicately bitter, satisfying finish."
+  },
+  "Lancaster - Snowdrop": {
+    "style": "Winter Ale",
+    "abv": "4.0%",
+    "desc": "A crisp, pale winter ale offering refreshing herbal hop notes and light maltiness."
+  },
+  "Newcastle Brown Ale": {
+    "style": "Brown Ale",
+    "abv": "4.7%",
+    "desc": "A legendary Northern brown ale with a smooth, slightly nutty, and caramel profile."
+  },
+  "Thatchers Gold": {
+    "style": "Medium Cider",
+    "abv": "4.8%",
+    "desc": "A classic Somerset cider offering a crisp, medium-dry bite and a golden hue."
+  },
+  "Kopparberg Sweet Vintage Pear": {
+    "style": "Perry",
+    "abv": "7.0%",
+    "desc": "A premium, rich pear cider delivering an intensely sweet and full-bodied fruit experience."
+  },
+  "Bud Light": {
+    "style": "American Lager",
+    "abv": "3.5%",
+    "desc": "A light-bodied, ultra-crisp, and refreshing American-style pale lager designed for easy drinking."
+  },
+  "Strongbow Dark Fruit": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A vibrant apple cider heavily spiked with juicy blackcurrant and blackberry flavours."
+  },
+  "Mount Rozier Pinot Noir Reserve": {
+    "style": "Red Wine",
+    "abv": "13.5%",
+    "desc": "An elegant red wine showcasing bright red cherry aromas, earthy undertones, and silky tannins."
+  },
+  "Coldwater Creek Chardonnay by Concha y Toro": {
+    "style": "White Wine",
+    "abv": "12.5%",
+    "desc": "A crisp, fruit-forward white wine featuring refreshing tropical citrus and ripe apple notes."
+  },
+  "Coldwater Creek Pinot Grigio by Concha y Toro": {
+    "style": "White Wine",
+    "abv": "12.0%",
+    "desc": "A light, crisp Italian-style white wine with delicate notes of green pear and citrus."
+  },
+  "Coldwater Creek Merlot by Concha y Toro": {
+    "style": "Red Wine",
+    "abv": "13.0%",
+    "desc": "A smooth, velvety red wine brimming with juicy plum, blackberry, and soft spice flavours."
+  },
+  "Coldwater Creek Rosé by Concha y Toro": {
+    "style": "Rosé Wine",
+    "abv": "11.5%",
+    "desc": "A delicate, off-dry rosé bursting with summer red berry fruits and refreshing crispness."
+  },
+  "BrewDog Elvis Juice": {
+    "style": "Grapefruit IPA",
+    "abv": "6.5%",
+    "desc": "A bold American IPA loaded with tart grapefruit peel for an intense citrus punch."
+  },
+  "Thatchers Haze": {
+    "style": "Cloudy Cider",
+    "abv": "4.5%",
+    "desc": "A cloudy, refreshing Somerset cider crafted with crisp Discovery apples for a smooth finish."
+  },
+  "Westons Rosie’s Pig": {
+    "style": "Flavoured Cider",
+    "abv": "4.0%",
+    "desc": "A traditional Herefordshire cloudy cider with an added twist of fruity rhubarb refreshment."
+  },
+  "Bolla Pinot Grigio delle Venezie DOC": {
+    "style": "White Wine",
+    "abv": "12.0%",
+    "desc": "A classic, elegant Venetian white offering crisp green apple and zesty lemon characteristics."
+  },
+  "Mahou": {
+    "style": "Spanish Lager",
+    "abv": "5.5%",
+    "desc": "A bright, golden Spanish pilsner style lager delivering a clean, malty, and refreshing taste."
+  },
+  "Seven Bro7hers Easy IPA": {
+    "style": "Session IPA",
+    "abv": "3.8%",
+    "desc": "A hazy, highly drinkable session IPA bursting with tropical fruit aromas and low bitterness."
+  },
+  "Mad Squirrel $umo": {
+    "style": "American IPA",
+    "abv": "4.7%",
+    "desc": "A punchy, modern IPA dripping with juicy tropical fruit flavours and resinous hop notes."
+  },
+  "Grant Burge Barossa Ink Shiraz": {
+    "style": "Red Wine",
+    "abv": "14.5%",
+    "desc": "A luxuriously rich Australian Shiraz packed with dark chocolate, blackberry, and mocha notes."
+  },
+  "Thatchers Blood Orange": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A vibrant, zesty cider infused with succulent blood orange for a tangy, sweet profile."
+  },
+  "Thatchers Apple & Blackcurrant": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A deliciously sweet cider combining classic Somerset apple with rich, tart blackcurrant flavours."
+  },
+  "Thatchers Cloudy Lemon": {
+    "style": "Flavoured Cider",
+    "abv": "4.0%",
+    "desc": "Crisp and refreshing cloudy cider bursting with juicy lemon flavor."
+  },
+  "BrewDog Punk IPA": {
+    "style": "Craft IPA",
+    "abv": "5.4%",
+    "desc": "Pioneering craft beer loaded with tropical fruit notes and a sharp, bitter finish."
+  },
+  "Growling Dog Tropical IPA": {
+    "style": "IPA",
+    "abv": "4.2%",
+    "desc": "Approachable session IPA brimming with juicy tropical fruit and citrus aromas."
+  },
+  "Leffe Blonde": {
+    "style": "Belgian Abbey Beer",
+    "abv": "6.6%",
+    "desc": "Traditional Belgian blonde with subtle spice, malt sweetness, and a fruity aroma."
+  },
+  "Madri": {
+    "style": "Mediterranean Lager",
+    "abv": "4.6%",
+    "desc": "Crisp and refreshing amber-hued lager created in collaboration with CM Brewery."
+  },
+  "Murphy's Irish Stout": {
+    "style": "Irish Stout",
+    "abv": "4.0%",
+    "desc": "Smooth, dark Irish stout featuring rich notes of roasted barley, caramel, and coffee."
+  },
+  "Cune White Rioja (unoaked)": {
+    "style": "White Wine",
+    "abv": "12.5%",
+    "desc": "Fresh, vibrant Spanish white with bright citrus, green apple, and floral notes."
+  },
+  "Trivento Reserve Malbec": {
+    "style": "Red Wine",
+    "abv": "13.5%",
+    "desc": "Argentinian red bursting with ripe red fruits, vanilla, and a velvety smooth finish."
+  },
+  "Thornbridge West Side Glory": {
+    "style": "American Pale Ale",
+    "abv": "4.5%",
+    "desc": "Modern pale ale packed with juicy hop aromas, pine hints, and clean bitterness."
+  },
+  "Aspall Cyder": {
+    "style": "Dry Apple Cider",
+    "abv": "5.5%",
+    "desc": "Traditional Suffolk cider offering a crisp, clean, and pleasantly tart apple taste."
+  },
+  "Budweiser": {
+    "style": "American Lager",
+    "abv": "4.5%",
+    "desc": "Light and refreshing pale lager with a clean, crisp, and subtle malt profile."
+  },
+  "Poretti": {
+    "style": "Italian Lager",
+    "abv": "4.8%",
+    "desc": "Italian style lager with a refined balance of hoppy bitterness and malt sweetness."
+  },
+  "Shiraz - Grant Burge Barossa Ink": {
+    "style": "Red Wine",
+    "abv": "14.5%",
+    "desc": "Deep, powerful Australian Shiraz packed with blackberry, dark chocolate, and spice."
+  },
+  "Asahi": {
+    "style": "Japanese Lager",
+    "abv": "5.2%",
+    "desc": "Super dry Japanese lager offering a crisp, clean taste with a quick finish."
+  },
+  "Peroni": {
+    "style": "Italian Lager",
+    "abv": "5.0%",
+    "desc": "Crisp and refreshing Italian premium lager with a delicate citrus and hop balance."
+  },
+  "Staropramen": {
+    "style": "Czech Pilsner",
+    "abv": "5.0%",
+    "desc": "Authentic Prague pilsner with a perfect balance of maltiness and Saaz hop bitterness."
+  },
+  "Carlsberg Pilsner": {
+    "style": "Danish Pilsner",
+    "abv": "3.8%",
+    "desc": "Light, refreshing Danish pilsner featuring a smooth malt base and subtle hop bitterness."
+  },
+  "Carling": {
+    "style": "British Lager",
+    "abv": "4.0%",
+    "desc": "Britain's bestselling lager offering a balanced, thirst-quenching, and gentle malt taste."
+  },
+  "Coors": {
+    "style": "American Lager",
+    "abv": "4.0%",
+    "desc": "Ultra-refreshing mountain-brewed lager delivering a light, crisp, and clean taste."
+  },
+  "1664 Bière": {
+    "style": "French Lager",
+    "abv": "5.0%",
+    "desc": "Distinctive French lager with a subtle citrus twist and a smooth malt finish."
+  },
+  "Heineken": {
+    "style": "European Lager",
+    "abv": "5.0%",
+    "desc": "Iconic Dutch lager with a fruity aroma, light body, and slight hop bitterness."
+  },
+  "Tyskie": {
+    "style": "Polish Lager",
+    "abv": "5.0%",
+    "desc": "Traditional Polish pale lager boasting a rich malt character and floral hop notes."
+  },
+  "BrewDog Hazy Jane": {
+    "style": "Hazy IPA",
+    "abv": "5.0%",
+    "desc": "Juicy New England IPA loaded with stone fruit, pineapple, and soft tropical notes."
+  },
+  "Kopparberg Mango": {
+    "style": "Flavoured Cider",
+    "abv": "4.0%",
+    "desc": "Sweet and exotic fruit cider bursting with luscious, ripe mango flavours."
+  },
+  "Kopparberg Mixed Fruit": {
+    "style": "Flavoured Cider",
+    "abv": "4.0%",
+    "desc": "Refreshing Swedish cider packed with the tart, juicy flavours of raspberries and blackcurrants."
+  },
+  "Kopparberg Strawberry & Lime": {
+    "style": "Flavoured Cider",
+    "abv": "4.0%",
+    "desc": "Sweet strawberry cider balanced with a zesty splash of refreshing lime."
+  },
+  "San Miguel": {
+    "style": "Spanish Lager",
+    "abv": "5.0%",
+    "desc": "Golden-hued Spanish pilsner offering a rich, satisfying malt and hop profile."
+  },
+  "Angry Orchard": {
+    "style": "Hard Cider",
+    "abv": "5.0%",
+    "desc": "Crisp American hard cider blending sweet and sharp apple notes for refreshment."
+  },
+  "Bell’s": {
+    "style": "Blended Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "Classic Scottish whisky with a rich, mellow malt flavor and subtle herbal hints."
+  },
+  "Stella Artois Unfiltered": {
+    "style": "Unfiltered Lager",
+    "abv": "5.0%",
+    "desc": "Unfiltered European lager offering an extra-fresh taste with rich malt and hop notes."
+  },
+  "BuzzBallz White sangria": {
+    "style": "Cocktail",
+    "abv": "13.5%",
+    "desc": "A vibrant, fruity ready-to-drink cocktail bursting with crisp white wine and sweet citrus flavours."
+  },
+  "BuzzBallz Berry cherry limeade": {
+    "style": "Cocktail",
+    "abv": "13.5%",
+    "desc": "A tart and sweet ready-to-drink cocktail packed with bold mixed berry and zesty lime."
+  },
+  "BuzzBallz Strawberry 'Rita": {
+    "style": "Cocktail",
+    "abv": "13.5%",
+    "desc": "A sweet, refreshing ready-to-drink margarita loaded with juicy summer strawberry flavours."
+  },
+  "BuzzBallz Lime 'rita": {
+    "style": "Cocktail",
+    "abv": "13.5%",
+    "desc": "A tangy, refreshing ready-to-drink lime margarita with a deliciously zesty punch."
+  },
+  "Villa Maria Private Bin Sauvignon Blanc": {
+    "style": "White Wine",
+    "abv": "13.0%",
+    "desc": "Crisp and aromatic with punchy flavours of passionfruit, fresh herbs, and zesty citrus."
+  },
+  "Villa Maria Rosé Sauvignon Blanc": {
+    "style": "Rosé Wine",
+    "abv": "12.5%",
+    "desc": "A refreshing blend offering vibrant red berry fruit notes alongside classic Sauvignon citrus."
+  },
+  "Birra Moretti": {
+    "style": "Lager",
+    "abv": "4.6%",
+    "desc": "A quality Italian lager with a perfectly balanced taste and a smooth, fruity hop finish."
+  },
+  "Stella Artois": {
+    "style": "Lager",
+    "abv": "4.6%",
+    "desc": "A classic Belgian Pilsner with a crisp, clean taste and a satisfying bitter finish."
+  },
+  "Camden Hells": {
+    "style": "Lager",
+    "abv": "4.6%",
+    "desc": "A crisp, refreshing London lager that combines Helles and Pilsner brewing traditions brilliantly."
+  },
+  "Williams Brothers Joker IPA Can": {
+    "style": "IPA",
+    "abv": "5.0%",
+    "desc": "A bold Scottish IPA bursting with piney aromas and intense tropical fruit hop flavours."
+  },
+  "Corona Extra": {
+    "style": "Lager",
+    "abv": "4.5%",
+    "desc": "A light, crisp Mexican lager best served ice-cold with a fresh wedge of lime."
+  },
+  "Indian Juicy Mango": {
+    "style": "Cider",
+    "abv": "4.0%",
+    "desc": "A delightfully fruity and exotic cider infused with lush, sweet mango flavours."
+  },
+  "The Pale by Sacha Lichine": {
+    "style": "Rosé Wine",
+    "abv": "12.5%",
+    "desc": "An elegant, dry French rosé with delicate red berry fruit and a refreshing finish."
+  },
+  "Echo Falls Blue Raspberry": {
+    "style": "Fruit Wine",
+    "abv": "4.0%",
+    "desc": "A sweet, vibrant fruit fusion bursting with bold, juicy blue raspberry flavours."
+  },
+  "Gallo Family Vineyards White Zinfandel": {
+    "style": "Rosé Wine",
+    "abv": "9.5%",
+    "desc": "A sweet, easy-drinking rosé brimming with luscious strawberry and succulent peach notes."
+  },
+  "Bulmers Original": {
+    "style": "Dry Apple Cider",
+    "abv": "4.5%",
+    "desc": "A classic, crisp Herefordshire apple cider offering a deeply refreshing and fruity taste."
+  },
+  "Teresa Rizzi Prosecco DOC": {
+    "style": "Prosecco",
+    "abv": "11.0%",
+    "desc": "A lively, crisp Italian sparkling wine featuring delightful notes of green apple and acacia flowers."
+  },
+  "Johnnie Walker Black Label Blended Scotch Whisky": {
+    "style": "Blended Whisky",
+    "abv": "40.0%",
+    "desc": "A rich, complex Scotch whisky with deep notes of dark fruits, vanilla, and smoky peat."
+  },
+  "Jameson": {
+    "style": "Irish Whiskey",
+    "abv": "40.0%",
+    "desc": "A triple-distilled Irish whiskey offering exceptional smoothness with sweet vanilla and toasted wood notes."
+  },
+  "Cointreau": {
+    "style": "Liqueur",
+    "abv": "40.0%",
+    "desc": "A crystal-clear French orange liqueur balancing sweet and bitter orange peel zest."
+  },
+  "Glass of Teresa Rizzi Prosecco DOC": {
+    "style": "Prosecco",
+    "abv": "11.0%",
+    "desc": "A crisp, effervescent glass of Italian sparkling wine with refreshing apple and floral notes."
+  },
+  "Hooch": {
+    "style": "Alcoholic Soda",
+    "abv": "4.0%",
+    "desc": "An iconic, sharply refreshing alcoholic lemon brew bursting with bold citrus zing."
+  },
+  "Teresa Rizzi Sparkling Rosé": {
+    "style": "Sparkling Rosé",
+    "abv": "11.0%",
+    "desc": "A charming, effervescent Italian pink fizz with delicate red berry and floral aromas."
+  },
+  "Erdinger": {
+    "style": "Wheat Beer",
+    "abv": "5.3%",
+    "desc": "A traditional Bavarian wheat beer featuring smooth, fruity notes and a gently spicy finish."
+  },
+  "Jiddler's Tipple Swiss Roll Stout": {
+    "style": "Stout",
+    "abv": "4.8%",
+    "desc": "A deliciously rich and decadent stout inspired by classic chocolate and raspberry Swiss rolls."
+  },
+  "Beck’s": {
+    "style": "Lager",
+    "abv": "4.0%",
+    "desc": "A clean, crisp German Pilsner with a pleasantly refreshing bitter hop finish."
+  },
+  "Guinness": {
+    "style": "Irish Stout",
+    "abv": "4.1%",
+    "desc": "An iconic Irish stout featuring a creamy head, velvety texture, and roasted coffee notes."
+  },
+  "XIX vodka mixed berry": {
+    "style": "Premixed Spirit",
+    "abv": "4.0%",
+    "desc": "A smooth, ready-to-drink vodka cocktail bursting with sweet and tart mixed berry flavours."
+  },
+  "Beefeater London Blood Orange": {
+    "style": "Gin",
+    "abv": "37.5%",
+    "desc": "A vibrant, zesty gin infused with juicy red blood orange for a bittersweet citrus profile."
+  },
+  "Captain Morgan White": {
+    "style": "White Rum",
+    "abv": "37.5%",
+    "desc": "A clean, Caribbean white rum with subtle tropical fruit notes and a smooth finish."
+  },
+  "Efes": {
+    "style": "Pale Lager",
+    "abv": "5.0%",
+    "desc": "Crisp and refreshing Turkish pale lager with a smooth malt profile and gentle bitterness."
+  },
+  "Bulmers Crushed Red Berries & Lime": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Sweet and tangy fruit cider blended with juicy red berries and zesty lime."
+  },
+  "Desperados": {
+    "style": "Tequila Flavoured Beer",
+    "abv": "5.9%",
+    "desc": "Lively pale lager infused with tequila flavour for a sweet, citrusy twist."
+  },
+  "Oakham Citra": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "Light, refreshing golden ale bursting with punchy citrus, grapefruit, and tropical fruit aromas."
+  },
+  "Tiny Rebel Cali Pale": {
+    "style": "Pale Ale",
+    "abv": "4.6%",
+    "desc": "West Coast style pale ale packed with juicy tropical fruit flavours and a crisp finish."
+  },
+  "Smirnoff Mango & Passionfruit Twist": {
+    "style": "Flavoured Vodka",
+    "abv": "37.5%",
+    "desc": "Vibrant vodka infused with sweet, exotic mango and tangy passionfruit flavours."
+  },
+  "Smirnoff Raspberry Crush": {
+    "style": "Flavoured Vodka",
+    "abv": "37.5%",
+    "desc": "Juicy and bold vodka bursting with the naturally sweet taste of ripe raspberries."
+  },
+  "Jose Cuervo Especial Silver": {
+    "style": "Tequila",
+    "abv": "38.0%",
+    "desc": "Crisp, unaged silver tequila offering lively herbal notes with a smooth, peppery kick."
+  },
+  "Loch Lomond Zoom Time": {
+    "style": "IPA",
+    "abv": "5.0%",
+    "desc": "Modern IPA loaded with hop-forward citrus and pine aromas for a refreshing, punchy finish."
+  },
+  "Fierce Iron Brew": {
+    "style": "Berliner Weisse",
+    "abv": "4.5%",
+    "desc": "Tart and fruity sour beer inspired by Scotland's iconic sweet soft drink."
+  },
+  "Au Vodka Miami mango": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Luxurious, gold-filtered vodka infused with lush, sweet tropical mango flavours."
+  },
+  "Au Vodka juicy peach": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Smooth vodka with a sweet, succulent profile tasting of freshly picked ripe peaches."
+  },
+  "Au Vodka blue raspberry": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Striking blue vodka delivering a sweet, nostalgic rush of candied blue raspberries."
+  },
+  "Au Vodka pineapple crush": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Exotic vodka bursting with the vibrant, sweet-and-sour taste of sun-ripened pineapple."
+  },
+  "Au Vodka pink lemonade": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Refreshing vodka blending crisp citrus lemon with a sweet burst of red berries."
+  },
+  "Au Vodka strawberry burst": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Rich, premium vodka overflowing with the luscious, sweet taste of summer strawberries."
+  },
+  "Au Vodka bubblegum": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Playful vodka featuring a distinct, sweet, and sugary classic bubblegum flavour profile."
+  },
+  "Au Vodka black grape": {
+    "style": "Flavoured Vodka",
+    "abv": "35.2%",
+    "desc": "Smooth, premium vodka infused with the deep, rich flavour of sweet black grapes."
+  },
+  "Estrella Galicia": {
+    "style": "Pale Lager",
+    "abv": "5.5%",
+    "desc": "Traditional Spanish lager offering a well-balanced malt sweetness and a clean hop bitterness."
+  },
+  "Tenby Son Of A Beach": {
+    "style": "Pale Ale",
+    "abv": "4.0%",
+    "desc": "Easy-drinking coastal pale ale featuring light citrus notes and a refreshing, clean finish."
+  },
+  "Glenfiddich 12-year-old": {
+    "style": "Single Malt Whisky",
+    "abv": "40.0%",
+    "desc": "Classic Speyside whisky with signature fresh pear notes and a creamy, subtle oak finish."
+  },
+  "Glenmorangie Triple Cask Reserve": {
+    "style": "Single Malt Whisky",
+    "abv": "43.0%",
+    "desc": "Complex Highland whisky offering rich honeycomb, orchard fruits, and gentle warming spice notes."
+  },
+  "Courvoisier VS Cognac": {
+    "style": "Cognac",
+    "abv": "40.0%",
+    "desc": "Smooth and youthful cognac with fresh, fruity aromas of ripe grapes and subtle oak."
+  },
+  "Hennessy VS": {
+    "style": "Cognac",
+    "abv": "40.0%",
+    "desc": "Bold and fragrant cognac featuring toasted oak, rich fruit, and a warming vanilla finish."
+  },
+  "Southern Comfort": {
+    "style": "Liqueur",
+    "abv": "35.0%",
+    "desc": "American whiskey-based liqueur blended with sweet fruit and distinctive spice flavours."
+  },
+  "Modelo Especial": {
+    "style": "Pilsner-Style Lager",
+    "abv": "4.5%",
+    "desc": "Rich Mexican pilsner with a light-medium body, orange blossom aroma, and clean finish."
+  },
+  "Tanqueray Gin": {
+    "style": "London Dry Gin",
+    "abv": "43.1%",
+    "desc": "Crisp, dry gin dominated by juniper, zesty coriander, and warming botanical undertones."
+  },
+  "Tanqueray No. Ten": {
+    "style": "Premium Gin",
+    "abv": "47.3%",
+    "desc": "Small-batch gin distilled with fresh citrus fruits for a smooth, vibrant, botanical complexity."
+  },
+  "Absolut Vanilia": {
+    "style": "Flavoured Vodka",
+    "abv": "38.0%",
+    "desc": "Rich, full-bodied vodka packed with the sweet and creamy warmth of natural vanilla."
+  },
+  "Jack Daniel’s Tennessee Apple liqueur": {
+    "style": "Flavoured Liqueur",
+    "abv": "35.0%",
+    "desc": "Smooth Tennessee whiskey blended with crisp, freshly pressed green apple liqueur flavours."
+  },
+  "Strika": {
+    "style": "Herb Liqueur",
+    "abv": "30.0%",
+    "desc": "Bold herbal liqueur with a potent, spiced, and bittersweet kick."
+  },
+  "Jose Cuervo Especial Silver tequila": {
+    "style": "Tequila",
+    "abv": "38.0%",
+    "desc": "Crisp and clean unaged white tequila with fresh agave and herbal notes."
+  },
+  "Fireball Cinnamon Whisky liqueur": {
+    "style": "Flavoured Whisky Liqueur",
+    "abv": "33.0%",
+    "desc": "Fiery and sweet cinnamon-infused whisky delivering a warming, bold spice hit."
+  },
+  "Bombay Sapphire": {
+    "style": "Gin",
+    "abv": "37.5%",
+    "desc": "Vibrant and aromatic London dry gin with bright juniper and citrus balance."
+  },
+  "Captain Morgan Original Spiced Gold": {
+    "style": "Spiced Rum",
+    "abv": "35.0%",
+    "desc": "Smooth Caribbean rum blended with rich vanilla, warm spices, and a sweet finish."
+  },
+  "Smirnoff Ice": {
+    "style": "Ready to Drink",
+    "abv": "4.0%",
+    "desc": "Refreshing, crisp, and citrusy carbonated malt beverage with a sharp lemon bite."
+  },
+  "Smirnoff vodka and Monster": {
+    "style": "Premix Cocktail",
+    "abv": "5.0%",
+    "desc": "High-energy blend of smooth vodka and classic sweet, reviving energy drink."
+  },
+  "El Sueño MODA Pineapple Tequila": {
+    "style": "Flavoured Tequila",
+    "abv": "25.0%",
+    "desc": "Juicy sweet pineapple infused with 100% agave tequila for a tropical twist."
+  },
+  "Hendrick’s Gin": {
+    "style": "Gin",
+    "abv": "41.4%",
+    "desc": "Distinctively smooth gin infused with cucumber and Bulgarian rose petals."
+  },
+  "Jack Daniel’s": {
+    "style": "Tennessee Whiskey",
+    "abv": "40.0%",
+    "desc": "Charcoal-mellowed Tennessee whiskey offering balanced caramel, oak, and vanilla notes."
+  },
+  "Gordon’s": {
+    "style": "Gin",
+    "abv": "37.5%",
+    "desc": "Classic dry London gin featuring crisp juniper, coriander, and refreshing botanicals."
+  },
+  "Disaronno amaretto": {
+    "style": "Liqueur",
+    "abv": "28.0%",
+    "desc": "Luxurious Italian almond liqueur boasting sweet marzipan and warming apricot kernel flavours."
+  },
+  "The Kraken Black Spiced Rum": {
+    "style": "Spiced Rum",
+    "abv": "40.0%",
+    "desc": "Dark Caribbean rum loaded with intense vanilla, ginger, and exotic clove spices."
+  },
+  "Smirnoff": {
+    "style": "Vodka",
+    "abv": "37.5%",
+    "desc": "Triple-distilled, exceptionally pure vodka offering a clean and crisp palate."
+  },
+  "Cazcabel coffee liqueur with tequila blanco": {
+    "style": "Coffee Tequila Liqueur",
+    "abv": "34.0%",
+    "desc": "Rich roasted coffee blended seamlessly with fresh earthy blanco tequila."
+  },
+  "Limoncello": {
+    "style": "Liqueur",
+    "abv": "25.0%",
+    "desc": "Sweet and zesty Italian lemon liqueur capturing bright Mediterranean citrus flavours."
+  },
+  "Gordon’s Pink Gin": {
+    "style": "Flavoured Gin",
+    "abv": "37.5%",
+    "desc": "Delicately sweet gin naturally infused with raspberries, strawberries, and red currant."
+  },
+  "Bacardi Carta Blanca": {
+    "style": "White Rum",
+    "abv": "37.5%",
+    "desc": "Light and aromatic white rum with subtle hints of almond, lime, and vanilla."
+  },
+  "Antica Sambuca": {
+    "style": "Sambuca",
+    "abv": "38.0%",
+    "desc": "Sweet and aromatic Italian liqueur dominated by intense, fragrant star anise."
+  },
+  "VK Blue": {
+    "style": "Ready to Drink",
+    "abv": "3.4%",
+    "desc": "Vibrant, sweet, and fruity mixed berry flavoured alcoholic alcopop."
+  },
+  "VK Orange & Passionfruit": {
+    "style": "Ready to Drink",
+    "abv": "3.4%",
+    "desc": "Tropical and zesty blend of juicy orange and sweet passionfruit flavours."
+  },
+  "Grey Goose": {
+    "style": "Vodka",
+    "abv": "40.0%",
+    "desc": "Ultra-premium French vodka with a velvety mouthfeel and delicate almond sweetness."
+  },
+  "Classic Pimm’s": {
+    "style": "Fruit Cup",
+    "abv": "25.0%",
+    "desc": "Quintessential British gin-based fruit cup infused with herbal spices and citrus."
+  },
+  "Elgood's Apple Wheat Beer": {
+    "style": "Fruit Beer",
+    "abv": "4.0%",
+    "desc": "Refreshing wheat beer combined with crisp, tart English apple flavours."
+  },
+  "Fireball cinnamon whisky liqueur": {
+    "style": "Flavoured Whisky Liqueur",
+    "abv": "33.0%",
+    "desc": "Fiery and sweet cinnamon-infused whisky delivering a warming, bold spice hit."
+  },
+  "Captain Morgan Tiki": {
+    "style": "Spiced Rum",
+    "abv": "25.0%",
+    "desc": "Tropical spiced rum packed with luscious pineapple and juicy mango notes."
+  },
+  "Skittlebomb": {
+    "style": "Shot Cocktail",
+    "abv": "20.0%",
+    "desc": "High-energy bomb shot combining sweet triple sec with an energy drink topper."
+  },
+  "Archers peach schnapps": {
+    "style": "Schnapps",
+    "abv": "18.0%",
+    "desc": "Sweet and succulent peach schnapps offering lush, fruity, and refreshing flavours."
+  },
+  "Flävar blueberry & Lemon": {
+    "style": "Flavoured Spirit Drink",
+    "abv": "30.0%",
+    "desc": "Juicy sweet blueberry paired with a sharp, refreshing blast of zesty lemon."
+  },
+  "Flävar salted caramel": {
+    "style": "Flavoured Spirit Drink",
+    "abv": "30.0%",
+    "desc": "Indulgent sweet caramel balanced with a hint of sea salt for rich depth."
+  },
+  "Flävar strawberry & lime": {
+    "style": "Flavoured Vodka",
+    "abv": "30.0%",
+    "desc": "Sweet, juicy strawberries balanced with zesty lime for a vibrant, fruity punch."
+  },
+  "Malibu": {
+    "style": "Rum Liqueur",
+    "abv": "21.0%",
+    "desc": "Smooth Caribbean white rum blended with sweet, creamy coconut flavour."
+  },
+  "Kahlúa": {
+    "style": "Coffee Liqueur",
+    "abv": "20.0%",
+    "desc": "Rich, distinctive coffee flavour with notes of sweet roasted chestnut and butter."
+  },
+  "Strikabomb": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "High-energy mixed shooter designed to be dropped into an energy drink."
+  },
+  "Fireballbomb": {
+    "style": "Shot",
+    "abv": "33.0%",
+    "desc": "Fiery cinnamon whisky shooter delivering a sweet, spicy kick."
+  },
+  "Edinburgh Gin Rhubarb & Ginger Liqueur": {
+    "style": "Gin Liqueur",
+    "abv": "20.0%",
+    "desc": "Full of bright spring rhubarb and a warming ginger spice finish."
+  },
+  "Chambord Black Raspberry liqueur": {
+    "style": "Berry Liqueur",
+    "abv": "16.5%",
+    "desc": "Luxurious French liqueur bursting with deep, rich black raspberry and vanilla flavours."
+  },
+  "CORKY’S Blueberry": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "Sweet, fruity blueberry schnapps with a vibrant and punchy flavour."
+  },
+  "CORKY’S Mango": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "Tropical and sweet mango schnapps delivering a rush of exotic fruit."
+  },
+  "CORKY’S Raspberry": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "Sweet, tart raspberry schnapps with a bright and refreshing berry taste."
+  },
+  "CORKY’S Sour Apple": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "Crisp and intensely sour green apple schnapps with a sharp tang."
+  },
+  "CORKY’S Sour Cherry": {
+    "style": "Shot",
+    "abv": "15.0%",
+    "desc": "Bold cherry flavour with an invigorating sour punch on the palate."
+  },
+  "Lacey's Vodkashake banana": {
+    "style": "Vodka Drink",
+    "abv": "4.0%",
+    "desc": "Smooth vodka mixed with a creamy, sweet banana milkshake flavour."
+  },
+  "Flävarbomb": {
+    "style": "Shot",
+    "abv": "30.0%",
+    "desc": "Flävar flavoured spirit shot designed for high-energy drink pairings."
+  },
+  "Tequila Rose strawberry cream liqueur": {
+    "style": "Cream Liqueur",
+    "abv": "15.0%",
+    "desc": "Silky smooth strawberry cream blended with a subtle kick of tequila."
+  },
+  "Baileys": {
+    "style": "Irish Cream Liqueur",
+    "abv": "17.0%",
+    "desc": "Velvety smooth blend of Irish whiskey, rich cream, and fine cocoa."
+  },
+  "Erdinger Alkoholfrei - Low alcohol": {
+    "style": "Low Alcohol Wheat Beer",
+    "abv": "0.5%",
+    "desc": "Isotonic, refreshing wheat beer with lively carbonation and fruity, malted notes."
+  },
+  "Guinness 0.0 - Alcohol free": {
+    "style": "Alcohol Free Stout",
+    "abv": "0.0%",
+    "desc": "Smooth, creamy, and distinctively dark with the classic roasted coffee notes of Guinness."
+  },
+  "Thatchers Zero 0% - Alcohol free": {
+    "style": "Alcohol Free Cider",
+    "abv": "0.0%",
+    "desc": "Crisp, medium-dry alcohol-free cider crafted with a blend of classic bittersweet apples."
+  },
+  "Kopparberg Strawberry & Lime - Alcohol free": {
+    "style": "Alcohol Free Cider",
+    "abv": "0.0%",
+    "desc": "Sweet, refreshing fruit cider bursting with juicy strawberries and zesty lime."
+  },
+  "Beck’s Blue - Alcohol free": {
+    "style": "Alcohol Free Lager",
+    "abv": "0.0%",
+    "desc": "Clean, crisp German-style pilsner with a pleasantly refreshing bitter finish."
+  },
+  "Heineken 0.0 - Alcohol free": {
+    "style": "Alcohol Free Lager",
+    "abv": "0.0%",
+    "desc": "Refreshing lager with fruity notes and a soft, malty body without the alcohol."
+  },
+  "Gwynt Y Ddraig Black Dragon": {
+    "style": "Welsh Cider",
+    "abv": "6.5%",
+    "desc": "Rich, well-rounded Welsh cider with a warm, fruity aroma and smooth finish."
+  },
+  "Thistly Cross Jaggy Thistle": {
+    "style": "Scottish Cider",
+    "abv": "5.5%",
+    "desc": "Naturally cloudy, rich, and full-bodied traditional Scottish farmhouse cider."
+  },
+  "Westons Old Rosie Cloudy Cider": {
+    "style": "Traditional Cloudy Cider",
+    "abv": "6.8%",
+    "desc": "Authentic, medium-dry cloudy Scrumpy with a robust, appley character."
+  },
+  "Theakston - Old Peculier": {
+    "style": "Old Ale",
+    "abv": "5.6%",
+    "desc": "Legendary dark, strong ale with rich, complex fruit and dark chocolate notes."
+  },
+  "Greene King Ruddles Best": {
+    "style": "English Bitter",
+    "abv": "3.7%",
+    "desc": "Easy-drinking bitter featuring balanced malt sweetness and a gentle, refreshing bitterness."
+  },
+  "Strongbow": {
+    "style": "Dry Apple Cider",
+    "abv": "4.5%",
+    "desc": "Crisp, refreshing, and thirst-quenching dry cider with a tangy apple bite."
+  },
+  "Milestone - Pacific Islander": {
+    "style": "Golden Ale",
+    "abv": "4.8%",
+    "desc": "Modern pale ale bursting with vibrant tropical fruit and citrus hop aromas."
+  },
+  "Gower - Oxwich IPA": {
+    "style": "IPA",
+    "abv": "4.0%",
+    "desc": "Session IPA featuring refreshing citrus hop notes and a clean, crisp bitterness."
+  },
+  "Williams Brothers Juicy Joker": {
+    "style": "Session IPA",
+    "abv": "4.8%",
+    "desc": "A fruit-forward session IPA packed with tropical citrus flavours and a refreshing, juicy finish."
+  },
+  "Cockeyed Monkey Mango": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Sweet and vibrant fruit cider bursting with luscious, juicy mango flavours."
+  },
+  "Kirkstall Judicious": {
+    "style": "Pale Ale",
+    "abv": "4.8%",
+    "desc": "A modern pale ale offering a balanced punch of bright citrus and pine hop notes."
+  },
+  "Mad Squirrel Sumo American Pale Ale": {
+    "style": "American Pale Ale",
+    "abv": "4.7%",
+    "desc": "Bold American hops deliver punchy grapefruit and resinous pine aromas with a crisp bitter bite."
+  },
+  "Lilleys Cider Wild Berry": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Rich, fruity cider loaded with a luscious blend of sweet wild berries."
+  },
+  "Flävar blueberry & lemon": {
+    "style": "Flavoured Vodka",
+    "abv": "30.0%",
+    "desc": "Vibrant and zesty spirit balancing sweet blueberry with sharp, refreshing lemon citrus."
+  },
+  "Tennent’s": {
+    "style": "Scottish Lager",
+    "abv": "4.0%",
+    "desc": "Crisp, refreshing classic Scottish lager with a light malt sweetness and clean finish."
+  },
+  "Johnnie Walker Red Label Blended Scotch Whisky": {
+    "style": "Blended Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "Dynamic and bold blend featuring spicy cinnamon, fresh black pepper, and a smoky finish."
+  },
+  "Tanqueray": {
+    "style": "London Dry Gin",
+    "abv": "43.1%",
+    "desc": "Crisp, dry gin dominated by prominent juniper, pine, and subtle citrus botanicals."
+  },
+  "The Glenlivet Founder’s Reserve": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Smooth Speyside whisky offering creamy toffee, zesty orange, and delicate pear notes."
+  },
+  "Caorunn": {
+    "style": "Scottish Gin",
+    "abv": "41.8%",
+    "desc": "Crisp and aromatic gin infused with unique Celtic botanicals for a clean, floral taste."
+  },
+  "Rampur Double Cask Indian Single Malt Whisky": {
+    "style": "Single Malt Whisky",
+    "abv": "43.0%",
+    "desc": "Exotic single malt with rich tropical fruits, creamy vanilla, and warm oak spice."
+  },
+  "Smirnoff Red": {
+    "style": "Vodka",
+    "abv": "37.5%",
+    "desc": "Triple-distilled, exceptionally smooth vodka with a clean and neutral flavor profile."
+  },
+  "Auchentoshan American Oak": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Lowland single malt featuring vibrant coconut, vanilla, and citrus fruit flavours."
+  },
+  "Edinburgh Gin Seaside": {
+    "style": "Flavoured Gin",
+    "abv": "43.0%",
+    "desc": "Aromatic coastal gin infused with marine botanicals for a refreshing, saline herbal finish."
+  },
+  "Dalwhinnie 15-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "43.0%",
+    "desc": "Smooth Highland malt with honeyed sweetness, heather notes, and a gentle smoky warmth."
+  },
+  "Glenkinchie 12-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "43.0%",
+    "desc": "Light Lowland whisky offering crisp floral aromas, creamy butterscotch, and a grassy finish."
+  },
+  "The Balvenie Doublewood 12-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Complex Speyside malt combining sweet fruit, Oloroso sherry nuttiness, and deep vanilla."
+  },
+  "Highland Park 12-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Balanced island whisky delivering sweet floral smoke, rich honey, and warm fruit."
+  },
+  "Laphroaig 10-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Intensely peated Islay malt featuring bold medicinal smoke, seaweed, and a hint of sweetness."
+  },
+  "Old Pulteney 12-year-old": {
+    "style": "Single Malt Scotch",
+    "abv": "40.0%",
+    "desc": "Maritime malt with a distinctive coastal influence, honeyed sweetness, and dried fruit."
+  },
+  "Edinburgh Gin Orange & Basil": {
+    "style": "Flavoured Gin",
+    "abv": "20.0%",
+    "desc": "Refreshing liqueur blending juicy Mediterranean orange with fragrant, herbaceous fresh basil."
+  },
+  "Edinburgh Gin Raspberry Liqueur": {
+    "style": "Gin Liqueur",
+    "abv": "20.0%",
+    "desc": "Rich, sweet liqueur bursting with the vibrant, tart flavour of Scottish raspberries."
+  },
+  "Twickenham - Small Batch Stout – Panettone": {
+    "style": "Stout",
+    "abv": "5.0%",
+    "desc": "Festive dark stout inspired by Italian panettone, featuring rich dried fruit and spice notes."
+  },
+  "Mauldons - Ho Ho Hops": {
+    "style": "Winter Ale",
+    "abv": "4.2%",
+    "desc": "Seasonal British ale balancing warming malt sweetness with a lively, festive hop aroma."
+  },
+  "Woodforde’s - Tinsel Toes": {
+    "style": "Winter Ale",
+    "abv": "4.4%",
+    "desc": "Rich and ruby-hued seasonal ale offering dark fruit, subtle spice, and a comforting finish."
+  },
+  "Twickenham - Summer Down Under": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "Light golden ale showcasing vibrant, passionfruit-forward hop varieties from the Southern Hemisphere."
+  },
+  "Rooster's Tropical Assassin": {
+    "style": "IPA",
+    "abv": "5.6%",
+    "desc": "Hoppy IPA exploding with exotic mango, passionfruit, and pineapple tropical aromas."
+  },
+  "Lilleys Cider Raspberry Lemonade": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Thirst-quenching fusion of tart lemonade and sweet, ripe summer raspberries."
+  },
+  "Black Bottle": {
+    "style": "Blended Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "Smoky and approachable blend combining rich peat smoke with sweet oak and fruit."
+  },
+  "Sipsmith London Dry Gin": {
+    "style": "Gin",
+    "abv": "41.6%",
+    "desc": "Crisp and juniper-forward with a burst of fresh citrus and balanced dry finish."
+  },
+  "Glenfiddich 15-year-old": {
+    "style": "Single Malt Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "Warm, honeyed, and rich with hints of dark sherry oak and festive spices."
+  },
+  "Moët & Chandon Impérial Brut Champagne NV": {
+    "style": "Champagne",
+    "abv": "12.0%",
+    "desc": "Vibrant and elegant with green apple notes, citrus nuances, and fine persistent bubbles."
+  },
+  "Glenfiddich 18-year-old": {
+    "style": "Single Malt Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "Luxuriously complex with notes of baked apple, cinnamon, and rich robust oak."
+  },
+  "Thornbridge - Jaipur": {
+    "style": "IPA",
+    "abv": "5.9%",
+    "desc": "Hoppy and vibrant with massive tropical fruit aromas and a lingering dry bitter finish."
+  },
+  "Oakham - Reel to Reel": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "Refreshing golden ale delivering bright citrus hop notes and a clean, crisp finish."
+  },
+  "Orkney - Cliff Edge": {
+    "style": "Pale Ale",
+    "abv": "4.7%",
+    "desc": "Crisp island ale featuring zesty citrus hops balanced by a smooth malt backbone."
+  },
+  "Oakham - JHB": {
+    "style": "Golden Ale",
+    "abv": "3.8%",
+    "desc": "Light, refreshing golden bitter packed with punchy hop aromas and subtle citrus fruit."
+  },
+  "Moët & Chandon Imperial Brut Champagne": {
+    "style": "Champagne",
+    "abv": "12.0%",
+    "desc": "Classic sparkling champagne boasting bright fruitiness, seductive palate, and elegant maturity."
+  },
+  "Great Newsome - Newsome Noel": {
+    "style": "Winter Ale",
+    "abv": "4.2%",
+    "desc": "Rich, warming seasonal ale featuring dark malt complexity and gentle festive spice notes."
+  },
+  "Windsor & Eton - Conqueror": {
+    "style": "Dark Ale",
+    "abv": "5.0%",
+    "desc": "Robust dark ale with rich roasted malt flavours, hints of chocolate, and balanced bitterness."
+  },
+  "Twickenham - Winter Star": {
+    "style": "Winter Ale",
+    "abv": "4.3%",
+    "desc": "Cozy seasonal brew offering rich fruit flavours, warming spices, and a comforting finish."
+  },
+  "Rooster’s - Scoundrel": {
+    "style": "Pale Ale",
+    "abv": "4.5%",
+    "desc": "Modern pale ale showcasing vibrant American hop characteristics with tropical fruit punch."
+  },
+  "Lilleys Cider Apples & Pears": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Sweet, refreshing medium cider blending juicy orchard apples and succulent fresh pears."
+  },
+  "Krakenbomb": {
+    "style": "Shot",
+    "abv": "40.0%",
+    "desc": "Fiery and sweet combination of spiced rum and energy drink for a bold kick."
+  },
+  "Amarettobomb": {
+    "style": "Shot",
+    "abv": "28.0%",
+    "desc": "Sweet, nutty almond liqueur dropped into an energetic mixer for a lively treat."
+  },
+  "Cherrybomb": {
+    "style": "Shot",
+    "abv": "25.0%",
+    "desc": "Vibrant, fruity cherry schnapps paired with an energising mixer for sweet punch."
+  },
+  "Stonehenge - Great Bustard": {
+    "style": "Bitter",
+    "abv": "4.2%",
+    "desc": "Traditional English bitter offering pleasant nutty malts balanced with earthy hop bitterness."
+  },
+  "Brains - SA": {
+    "style": "Dark Ale",
+    "abv": "3.7%",
+    "desc": "Classic Welsh dark ale featuring nutty malt notes, subtle fruitiness, and a clean finish."
+  },
+  "Hook Norton - Greedy Goose": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "Light and refreshing golden ale bursting with delicate floral aromas and citrus zest."
+  },
+  "Lilleys Cider Mango": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Exotic and intensely fruity cider infused with lush, sweet tropical mango flavours."
+  },
+  "Lilleys Cider Rhubarb": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "Tangy and sweet cider featuring a delightful, sharp burst of authentic garden rhubarb."
+  },
+  "Adnams - Ghost Ship": {
+    "style": "Pale Ale",
+    "abv": "4.5%",
+    "desc": "Citrus-heavy pale ale with biscuit malt flavours and a refreshing, aromatic hop finish."
+  },
+  "Elgood’s - A Christmoose Carol": {
+    "style": "Winter Ale",
+    "abv": "4.0%",
+    "desc": "Festive ruby ale packed with rich seasonal fruit, warming spices, and smooth malts."
+  }
+}

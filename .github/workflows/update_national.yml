@@ -1,0 +1,40 @@
+name: Update UK National Pint Prices
+
+on:
+  schedule:
+    # Runs twice a week (Monday & Thursday at 05:30 UTC)
+    - cron: '30 5 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-national:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install wetherspoons-api
+        run: npm install --no-save wetherspoons-api
+
+      - name: Run UK national price fetcher
+        run: node fetch_national.mjs
+
+      - name: Commit updated national prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/national_prices.json
+          if git diff --staged --quiet; then
+            echo "No national price changes to commit."
+          else
+            git commit -m "chore: update UK national pint prices"
+            git push
+          fi

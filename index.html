@@ -286,6 +286,8 @@
             <option value="price-desc">Price: High → Low</option>
             <option value="abv-desc">ABV: High → Low</option>
             <option value="abv-asc">ABV: Low → High</option>
+            <option value="name-asc">Name: A → Z</option>
+            <option value="name-desc">Name: Z → A</option>
           </select>
           <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 190px; padding: 7px 10px; font-size: 0.88rem;" />
         </div>
@@ -464,6 +466,8 @@
           return true;
         })
         .sort((a, b) => {
+          if (currentSort === 'name-asc') return a.name.localeCompare(b.name);
+          if (currentSort === 'name-desc') return b.name.localeCompare(a.name);
           if (currentSort === 'price-desc') return b.priceNum - a.priceNum;
           if (currentSort === 'abv-desc') {
             if (a.abvNum == null && b.abvNum == null) return a.priceNum - b.priceNum;

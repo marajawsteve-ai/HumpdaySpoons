@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpoonsTap — Live Wetherspoon Tap Board</title>
+  <title>SpoonsTap — Live Wetherspoon Tap Board & UK Cheapest Pint Finder</title>
   <style>
     :root {
       --bg: #0f1419;
@@ -68,11 +68,30 @@
     button.primary:hover { background: #fbbf24; }
     button:hover { background: var(--card-hover); }
 
+    /* Top-level mode tabs */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .mode-tab {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
     .pub-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 16px 0 8px;
+      padding: 14px 0 8px;
       scrollbar-width: thin;
     }
     .pub-chip {
@@ -155,6 +174,70 @@
       border-radius: 10px;
       border: 1px dashed var(--border);
     }
+
+    /* Cheapest Pint Finder styles */
+    .hidden { display: none !important; }
+    .finder-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 10px;
+    }
+    .finder-search-row input { flex: 1; min-width: 220px; }
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .pick-chip {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pick-chip.active, .pick-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .leaderboard {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rank-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .rank-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: #111820;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .rank-1 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: #f59e0b; }
+    .rank-2 { background: rgba(156, 163, 175, 0.2); color: #e5e7eb; border-color: #9ca3af; }
+    .rank-3 { background: rgba(180, 83, 9, 0.25); color: #fdba74; border-color: #c2410c; }
+    .rank-pub { font-weight: 700; font-size: 0.98rem; }
+    .rank-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .rank-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); text-align: right; }
+    .rank-dist { font-size: 0.78rem; color: var(--blue); text-align: right; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -173,19 +256,44 @@
   </header>
 
   <main class="container">
-    <div id="pubBar" class="pub-bar"></div>
-
-    <div class="toolbar">
-      <div class="filter-group">
-        <button class="filter-btn active" data-filter="beers">Beers, Ales & IPAs</button>
-        <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
-        <button class="filter-btn" data-filter="all">All Drinks</button>
-      </div>
-      <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="taps">🍺 Local Tap Board</button>
+      <button class="mode-tab" data-mode="cheapest">🏆 UK Cheapest Pint Finder</button>
     </div>
 
-    <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
-    <div id="tapGrid" class="grid"></div>
+    <!-- TAB 1: LOCAL TAP BOARD -->
+    <section id="tapsView">
+      <div id="pubBar" class="pub-bar"></div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="beers">Beers, Ales & IPAs</button>
+          <button class="filter-btn" data-filter="guests">Guest & Real Ales</button>
+          <button class="filter-btn" data-filter="all">All Drinks</button>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
+      </div>
+
+      <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
+      <div id="tapGrid" class="grid"></div>
+    </section>
+
+    <!-- TAB 2: UK CHEAPEST PINT FINDER -->
+    <section id="cheapestView" class="hidden">
+      <div class="finder-search-row">
+        <input id="nationalSearchInput" type="text" placeholder="Search any UK beer or cider (e.g. BrewDog Punk IPA, Guinness, Ruddles)…" />
+        <div class="filter-group">
+          <button class="filter-btn radius-btn active" data-radius="0">All UK</button>
+          <button class="filter-btn radius-btn" data-radius="10">10 mi</button>
+          <button class="filter-btn radius-btn" data-radius="25">25 mi</button>
+          <button class="filter-btn radius-btn" data-radius="50">50 mi</button>
+        </div>
+      </div>
+
+      <div id="drinkMatchBar" class="quick-picks"></div>
+      <div id="nationalMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
   </main>
 
   <script>
@@ -196,6 +304,12 @@
     const REAL_ALE_STYLE_REGEX = /\b(real ale|cask ale|golden ale|amber ale|dark ale|ruby ale|brown ale|pale ale|blonde ale|red ale|session ale|craft ale|traditional bitter|best bitter|bitter|stout|porter|mild|esb|ipa|session ipa|hazy ipa|ale)\b/i;
 
     const EXCLUDE_GUEST_REGEX = /\b(lager|pilsner|cider|cyder|low alcohol|alcohol free|0\.0%|non-alcoholic|brewdog|guinness|stella|madri|peroni|carlsberg|moretti|corona|leffe|newcastle brown|carling|coors|fosters|san miguel|budweiser|heineken|amstel|kronenbourg|staropramen|beck'?s|desperados|kopparberg|strongbow|stowford|thatchers|bulmers|magners|old mout|aspall|lilleys|inch'?s)\b/i;
+
+    const POPULAR_BEERS = [
+      'BrewDog Punk IPA', 'Guinness', 'Greene King Ruddles Best',
+      'Greene King Abbot Ale', 'Sharp\'s Doom Bar', 'Madri Excepcional',
+      'Stowford Press Apple cider', 'Strongbow'
+    ];
 
     const TASTING_GUIDE = [
       { match: /hazy jane/i, style: 'Hazy IPA', abv: '5.0%', desc: 'Unfiltered, juicy New England IPA packed with pineapple, mango, and stone fruit with low bitterness.' },
@@ -238,12 +352,25 @@
     let descriptions = {};
     let selectedPubId = null;
     let currentFilter = 'beers';
+    let userCoords = null;
+
+    // National finder state
+    let nationalData = null;
+    let selectedNationalDrink = null;
+    let radiusMiles = 0;
 
     const statusPill = document.getElementById('statusPill');
     const pubBar = document.getElementById('pubBar');
     const tapGrid = document.getElementById('tapGrid');
     const pubMeta = document.getElementById('pubMeta');
     const searchInput = document.getElementById('searchInput');
+
+    const tapsView = document.getElementById('tapsView');
+    const cheapestView = document.getElementById('cheapestView');
+    const nationalSearchInput = document.getElementById('nationalSearchInput');
+    const drinkMatchBar = document.getElementById('drinkMatchBar');
+    const nationalMeta = document.getElementById('nationalMeta');
+    const leaderboard = document.getElementById('leaderboard');
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
       const toRad = (v) => (v * Math.PI) / 180;
@@ -280,7 +407,6 @@
       const isNonBeer = NON_BEER_REGEX.test(nameAndStyle);
       const isBeer = !isNonBeer && BEER_REGEX.test(nameAndStyle);
 
-      // Detect half-pint (284ml = 50% of a 568ml pint) and convert to Pint price
       let rawPrice = d.price ?? d.priceValue ?? d.prices?.[0]?.price ?? null;
       const abvNum = parseFloat(abvVal);
       if (isBeer && rawPrice != null && d.units && !Number.isNaN(abvNum) && abvNum > 0) {
@@ -370,7 +496,126 @@
       `).join('');
     }
 
-    function sortPubsByCoords(lat, lng) {
+    // --- UK CHEAPEST PINT FINDER ---
+    async function loadNationalData() {
+      if (nationalData) {
+        renderNationalFinder();
+        return;
+      }
+      nationalMeta.textContent = 'Loading UK-wide price index…';
+      leaderboard.innerHTML = '';
+      try {
+        const res = await fetch('./data/national_prices.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        nationalData = await res.json();
+        const availableNames = Object.keys(nationalData.drinks || {});
+        selectedNationalDrink =
+          POPULAR_BEERS.find((b) => nationalData.drinks[b]) ||
+          availableNames.find((n) => /punk ipa/i.test(n)) ||
+          availableNames[0] ||
+          null;
+        renderNationalFinder();
+      } catch {
+        nationalMeta.textContent = '';
+        leaderboard.innerHTML = `
+          <div class="empty">
+            <strong>UK National Price Index not built yet.</strong><br/>
+            Go to your GitHub repo → <strong>Actions</strong> → <strong>Update UK National Pint Prices</strong> → click <strong>Run workflow</strong>. Once it finishes (~3 mins), refresh this tab.
+          </div>
+        `;
+      }
+    }
+
+    function renderNationalFinder() {
+      if (!nationalData) return;
+      const allDrinkNames = Object.keys(nationalData.drinks || {});
+      const q = nationalSearchInput.value.trim().toLowerCase();
+
+      let matches;
+      if (q) {
+        matches = allDrinkNames
+          .filter((name) => name.toLowerCase().includes(q))
+          .sort((a, b) => (nationalData.drinks[b]?.length || 0) - (nationalData.drinks[a]?.length || 0))
+          .slice(0, 14);
+        if (matches.length && (!selectedNationalDrink || !matches.includes(selectedNationalDrink))) {
+          selectedNationalDrink = matches[0];
+        }
+      } else {
+        matches = POPULAR_BEERS.filter((b) => nationalData.drinks[b]);
+        if (!matches.length) matches = allDrinkNames.slice(0, 10);
+      }
+
+      drinkMatchBar.innerHTML = matches.map((name) => {
+        const active = name === selectedNationalDrink ? 'active' : '';
+        return `<button class="pick-chip ${active}" data-drink="${name.replace(/"/g, '&quot;')}">${name}</button>`;
+      }).join('');
+
+      drinkMatchBar.querySelectorAll('.pick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedNationalDrink = btn.dataset.drink;
+          renderNationalFinder();
+        });
+      });
+
+      if (!selectedNationalDrink || !nationalData.drinks[selectedNationalDrink]) {
+        nationalMeta.textContent = `0 matching drinks found across ${nationalData.total_pubs} UK pubs.`;
+        leaderboard.innerHTML = `<div class="empty">No matching beer found. Try another search term (e.g. <strong>Punk IPA</strong>, <strong>Guinness</strong>, or <strong>Ruddles</strong>).</div>`;
+        return;
+      }
+
+      const entries = nationalData.drinks[selectedNationalDrink].map(([pubIdx, price]) => {
+        const [name, postcode, lat, lng] = nationalData.pubs[pubIdx];
+        const dist = (userCoords && lat && lng)
+          ? haversineMiles(userCoords.lat, userCoords.lng, lat, lng)
+          : null;
+        return { name, postcode, price, dist };
+      });
+
+      let filtered = entries;
+      if (radiusMiles > 0) {
+        if (!userCoords) {
+          nationalMeta.textContent = `Enter a postcode or click "Use GPS" above to filter within ${radiusMiles} miles.`;
+          leaderboard.innerHTML = `<div class="empty">Set your postcode or GPS location at the top of the page to see the cheapest pints within <strong>${radiusMiles} miles</strong>.</div>`;
+          return;
+        }
+        filtered = entries.filter((e) => e.dist != null && e.dist <= radiusMiles);
+      }
+
+      if (!filtered.length) {
+        nationalMeta.textContent = `${selectedNationalDrink} — 0 pubs found within ${radiusMiles} miles.`;
+        leaderboard.innerHTML = `<div class="empty">No Wetherspoons within ${radiusMiles} miles currently list <strong>${selectedNationalDrink}</strong>. Try a wider radius or <strong>All UK</strong>.</div>`;
+        return;
+      }
+
+      const cheapest = filtered[0].price;
+      const avg = filtered.reduce((sum, e) => sum + e.price, 0) / filtered.length;
+      const scopeLabel = radiusMiles > 0 ? `within ${radiusMiles} mi` : 'across the UK';
+      const distNote = userCoords ? '' : ' • Enter postcode or GPS above to see distances';
+
+      nationalMeta.textContent = `${selectedNationalDrink} — Found at ${filtered.length} pubs ${scopeLabel} • Cheapest: £${cheapest.toFixed(2)} • Avg: £${avg.toFixed(2)}${distNote}`;
+
+      const topList = filtered.slice(0, 50);
+      leaderboard.innerHTML = topList.map((row, idx) => {
+        const rank = idx + 1;
+        const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+        return `
+          <div class="rank-row">
+            <div class="rank-badge ${rankClass}">#${rank}</div>
+            <div>
+              <div class="rank-pub">${row.name}</div>
+              <div class="rank-sub">${row.postcode || 'UK Wetherspoon'}</div>
+            </div>
+            <div>
+              <div class="rank-price">£${row.price.toFixed(2)}</div>
+              ${row.dist != null ? `<div class="rank-dist">${row.dist.toFixed(1)} mi away</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyUserCoords(lat, lng) {
+      userCoords = { lat, lng };
       pubs.forEach((p) => {
         p._distance = (p.lat && p.lng) ? haversineMiles(lat, lng, Number(p.lat), Number(p.lng)) : null;
       });
@@ -378,6 +623,7 @@
       selectedPubId = String(pubs[0]?.id ?? '');
       renderPubBar();
       renderTaps();
+      if (nationalData) renderNationalFinder();
     }
 
     document.getElementById('postcodeBtn').addEventListener('click', async () => {
@@ -387,7 +633,7 @@
         const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(pc)}`);
         const json = await res.json();
         if (json.status !== 200) throw new Error('Invalid postcode');
-        sortPubsByCoords(json.result.latitude, json.result.longitude);
+        applyUserCoords(json.result.latitude, json.result.longitude);
       } catch {
         alert('Could not find that UK postcode. Please check and try again.');
       }
@@ -396,21 +642,47 @@
     document.getElementById('gpsBtn').addEventListener('click', () => {
       if (!navigator.geolocation) return alert('Geolocation is not supported on this device.');
       navigator.geolocation.getCurrentPosition(
-        (pos) => sortPubsByCoords(pos.coords.latitude, pos.coords.longitude),
+        (pos) => applyUserCoords(pos.coords.latitude, pos.coords.longitude),
         () => alert('Unable to get your location. Please allow location access or enter a postcode.')
       );
     });
 
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.mode-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        if (mode === 'cheapest') {
+          tapsView.classList.add('hidden');
+          cheapestView.classList.remove('hidden');
+          loadNationalData();
+        } else {
+          cheapestView.classList.add('hidden');
+          tapsView.classList.remove('hidden');
+        }
+      });
+    });
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.filter;
         renderTaps();
       });
     });
 
+    document.querySelectorAll('.radius-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.radius-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        radiusMiles = Number(btn.dataset.radius);
+        renderNationalFinder();
+      });
+    });
+
     searchInput.addEventListener('input', renderTaps);
+    nationalSearchInput.addEventListener('input', renderNationalFinder);
 
     async function init() {
       try {

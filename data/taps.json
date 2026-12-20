@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20T18:47:13.521Z",
+  "last_updated": "2026-12-20T19:21:15.670Z",
   "pubs": [
     {
       "id": 26,
@@ -1618,6 +1618,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Batemans - Rosey Nosey",
+          "units": 2.7832000000000003,
+          "productId": 100001341862308,
+          "price": 3.19,
+          "ppu": 1.1461626904282838,
+          "currency": "GBP"
+        },
+        {
           "name": "Titanic - Plum Porter",
           "units": 2.7832000000000003,
           "productId": 100001341864509,
@@ -1658,14 +1666,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Brains - Rev James Original",
-          "units": 2.556,
-          "productId": 10000001111128,
-          "price": 3.19,
-          "ppu": 1.2480438184663536,
-          "currency": "GBP"
-        },
-        {
           "name": "Carling",
           "units": 2.272,
           "productId": 10000000292,
@@ -1693,14 +1693,6 @@
           "name": "Oakham - Citra",
           "units": 2.3855999999999997,
           "productId": 10000001111752,
-          "price": 3.19,
-          "ppu": 1.3371898054996647,
-          "currency": "GBP"
-        },
-        {
-          "name": "Hook Norton - Greedy Goose",
-          "units": 2.3855999999999997,
-          "productId": 100000011112170,
           "price": 3.19,
           "ppu": 1.3371898054996647,
           "currency": "GBP"

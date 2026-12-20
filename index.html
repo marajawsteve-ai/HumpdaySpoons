@@ -15,6 +15,7 @@
       --muted: #9ca3af;
       --border: #2a3642;
       --green: #10b981;
+      --blue: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,7 +30,7 @@
       border-bottom: 1px solid var(--border);
       padding: 20px 16px;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
     .brand { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     h1 { font-size: 1.5rem; color: var(--accent); letter-spacing: -0.5px; }
     .status-pill {
@@ -112,29 +113,40 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .beer-name { font-weight: 700; font-size: 1rem; }
     .price { color: var(--accent); font-weight: 700; white-space: nowrap; }
-    .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
-    .badge {
-      background: rgba(255, 255, 255, 0.06);
+    .meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; margin-top: 6px; }
+    .badge-style {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 999px;
+      font-weight: 600;
     }
-    .desc { font-size: 0.85rem; color: var(--muted); }
+    .badge-abv {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .desc { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
     .empty {
       text-align: center;
       padding: 40px 16px;
@@ -168,7 +180,7 @@
         <button class="filter-btn active" data-filter="beers">Beers, Ales & IPAs</button>
         <button class="filter-btn" data-filter="all">All Drinks</button>
       </div>
-      <input id="searchInput" type="text" placeholder="Search taps…" style="min-width: 180px;" />
+      <input id="searchInput" type="text" placeholder="Search beer, style, or flavour…" style="min-width: 210px;" />
     </div>
 
     <div id="pubMeta" style="margin-bottom: 12px; font-size: 0.88rem; color: var(--muted);"></div>
@@ -176,7 +188,57 @@
   </main>
 
   <script>
-    const BEER_REGEX = /(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|pale|hop|brewdog|guinness|ruddles|doom|abbot|stella|madri|corona|peroni|leffe|punk|elvis|hazy|neipa)/i;
+    const BEER_REGEX = /(ale|ipa|lager|beer|stout|porter|bitter|craft|cask|draught|pilsner|cider|pale|hop|brewdog|guinness|ruddles|doom|abbot|stella|madri|corona|peroni|leffe|punk|elvis|hazy|neipa|moretti|carling|coors|fosters|shipyard|camden|beavertown|neck oil|ghost ship|tribute|proper job|jaipur|wainwright|hobgoblin|pedigree|kopparberg|old mout|strongbow|thatchers)/i;
+
+    // Built-in tasting guide for Wetherspoon regulars & craft/ale favourites
+    const TASTING_GUIDE = [
+      { match: /hazy jane/i, style: 'Hazy IPA', abv: '5.0%', desc: 'Unfiltered, juicy New England IPA packed with pineapple, mango, and stone fruit with low bitterness.' },
+      { match: /punk ipa/i, style: 'Craft IPA', abv: '5.2%', desc: 'Punchy tropical fruit, grapefruit, and pineapple notes backed by a crisp, spiky hop bitterness.' },
+      { match: /elvis juice/i, style: 'Grapefruit IPA', abv: '6.5%', desc: 'Zesty, hop-forward IPA loaded with bitter pink grapefruit, blood orange, and pine.' },
+      { match: /bravehop/i, style: 'Session IPA', abv: '4.0%', desc: 'Bright, citrusy Scottish session IPA bursting with grapefruit, lemon, and tropical hops.' },
+      { match: /ruddles best/i, style: 'Traditional Bitter', abv: '3.7%', desc: 'Smooth, light-bodied session bitter with gentle malty sweetness and subtle floral hops.' },
+      { match: /abbot ale/i, style: 'Premium Amber Ale', abv: '5.0%', desc: 'Rich, full-bodied malty ale with fruity berry notes and a balanced, hoppy finish.' },
+      { match: /doom bar/i, style: 'Amber Ale', abv: '4.0%', desc: 'Balanced Cornish amber ale with roasted malt, sweet resinous hops, and a dry finish.' },
+      { match: /newcastle brown/i, style: 'Brown Ale', abv: '4.7%', desc: 'Classic smooth brown ale with toasted caramel, nutty malt, and a mild, slightly sweet finish.' },
+      { match: /leffe blonde/i, style: 'Belgian Blonde Ale', abv: '6.6%', desc: 'Smooth, full-bodied abbey beer with subtle notes of vanilla, clove, and soft citrus.' },
+      { match: /carlsberg pilsner/i, style: 'Danish Pilsner', abv: '3.4%', desc: 'Light, crisp, and refreshing pilsner with delicate malty notes and a clean hop bitterness.' },
+      { match: /madri/i, style: 'Mediterranean Lager', abv: '4.6%', desc: 'Crisp, clean, and refreshing golden lager with light malty sweetness and a smooth finish.' },
+      { match: /peroni/i, style: 'Italian Lager', abv: '5.0%', desc: 'Crisp, dry, and refreshing pale lager with subtle citrus aroma and a clean finish.' },
+      { match: /stella.*unfiltered/i, style: 'Unfiltered Lager', abv: '5.0%', desc: 'Naturally hazy, fuller-bodied Belgian lager with rich malted barley and crisp Saaz hops.' },
+      { match: /stella/i, style: 'Belgian Lager', abv: '4.6%', desc: 'Crisp, clean continental lager with a distinctive floral hop bitterness.' },
+      { match: /stowford press/i, style: 'Medium-Dry Cider', abv: '4.5%', desc: 'Crisp Herefordshire apple cider with a refreshing, balanced medium-dry finish.' },
+      { match: /lilleys.*apples.*pears/i, style: 'Fruit Cider', abv: '5.2%', desc: 'Juicy, easy-drinking blend of crisp Somerset apples and sweet, refreshing pears.' },
+      { match: /guinness/i, style: 'Irish Dry Stout', abv: '4.2%', desc: 'Velvety, creamy stout with roasted barley, dark coffee, and bittersweet chocolate notes.' },
+      { match: /shipyard/i, style: 'American Pale Ale', abv: '4.5%', desc: 'Hop-forward pale ale with bright grapefruit, citrus peel, and a crisp bitter finish.' },
+      { match: /camden pale/i, style: 'Pale Ale', abv: '4.0%', desc: 'Crisp, hoppy session pale ale with zesty citrus, pine, and a clean dry finish.' },
+      { match: /neck oil/i, style: 'Session IPA', abv: '4.3%', desc: 'Light, crisp, and super-drinkable session IPA with passionfruit, grapefruit, and pine.' },
+      { match: /ghost ship/i, style: 'Citrus Pale Ale', abv: '4.5%', desc: 'Assertive pale ale brewed with American hops for bold lemon, lime, and elderflower notes.' },
+      { match: /tribute/i, style: 'Cornish Pale Ale', abv: '4.2%', desc: 'Zesty, golden pale ale with orange, grapefruit, and biscuity malt balance.' },
+      { match: /proper job/i, style: 'Cornish IPA', abv: '4.5%', desc: 'Powerfully hopped IPA packed with citrus, pineapple, and resinous grapefruit.' },
+      { match: /jaipur/i, style: 'Craft IPA', abv: '5.9%', desc: 'Smooth, bold IPA bursting with citrus, honey, and tropical fruit bitterness.' },
+      { match: /wainwright/i, style: 'Golden Ale', abv: '4.1%', desc: 'Refreshing, lightly hopped golden ale with delicate citrus and sweet honeyed malt.' },
+      { match: /hobgoblin/i, style: 'Ruby Ale', abv: '4.5%', desc: 'Rich ruby beer with roasted toffee malt, dark fruit, and a slight chocolate bitterness.' },
+      { match: /moretti/i, style: 'Italian Lager', abv: '4.6%', desc: 'Balanced, smooth golden lager with light wholemeal bread notes and gentle hop bitterness.' },
+      { match: /corona/i, style: 'Mexican Lager', abv: '4.5%', desc: 'Light, crisp, and easy-drinking pale lager with subtle sweet corn and citrus notes.' }
+    ];
+
+    // Fallback style detector for rotating guest ales not in the list above
+    function inferStyleInfo(name) {
+      if (/hazy|neipa|juicy/i.test(name)) return { style: 'Hazy IPA', desc: 'Unfiltered, juicy hop-forward ale with tropical fruit notes and soft bitterness.' };
+      if (/session ipa/i.test(name)) return { style: 'Session IPA', desc: 'Lighter-bodied, crisp IPA with bright citrus and floral hop character.' };
+      if (/ipa/i.test(name)) return { style: 'IPA', desc: 'Hop-forward India Pale Ale with citrus, pine, and a crisp bitter finish.' };
+      if (/pale/i.test(name)) return { style: 'Pale Ale', desc: 'Balanced, golden pale ale with light malt sweetness and refreshing citrus hops.' };
+      if (/stout/i.test(name)) return { style: 'Stout', desc: 'Dark, rich stout with roasted malt, coffee, and dark chocolate notes.' };
+      if (/porter/i.test(name)) return { style: 'Porter', desc: 'Smooth dark ale with toasted malt, caramel, and subtle cocoa richness.' };
+      if (/golden|blonde/i.test(name)) return { style: 'Golden Ale', desc: 'Crisp, refreshing light-coloured ale with gentle fruity hops.' };
+      if (/amber|ruby|red/i.test(name)) return { style: 'Amber Ale', desc: 'Malty, copper-coloured ale with caramel sweetness and balanced hops.' };
+      if (/bitter|best/i.test(name)) return { style: 'Traditional Bitter', desc: 'Classic British cask bitter with biscuity malt and earthy hop balance.' };
+      if (/pilsner/i.test(name)) return { style: 'Pilsner', desc: 'Crisp, clean golden lager with a snappy, floral hop finish.' };
+      if (/lager/i.test(name)) return { style: 'Lager', desc: 'Clean, chilled, and refreshing golden lager.' };
+      if (/cider/i.test(name)) return { style: 'Cider', desc: 'Crisp, fruity orchard cider with a refreshing finish.' };
+      if (/ale/i.test(name)) return { style: 'Real Ale', desc: 'Traditional British ale with balanced malt and hop character.' };
+      return { style: '', desc: '' };
+    }
 
     let pubs = [];
     let selectedPubId = null;
@@ -208,18 +270,26 @@
 
     function normalizeDrink(d) {
       const name = d.name || d.title || d.displayName || 'Unknown Drink';
-      const category = d.category || d.categoryName || d.section || d.type || '';
-      const description = d.description || d.summary || '';
-      const abv = d.abv ? `${d.abv}% ABV` : '';
+      const rawCategory = d.category || d.categoryName || d.section || d.type || '';
+      const rawDesc = d.description || d.summary || '';
       const price = formatPrice(d);
-      const isBeer = BEER_REGEX.test(`${name} ${category} ${description}`);
-      return { name, category, description, abv, price, isBeer };
+
+      const guide = TASTING_GUIDE.find((g) => g.match.test(name));
+      const inferred = inferStyleInfo(name);
+
+      // Use live ABV if present, otherwise Tasting Guide ABV
+      const abvVal = d.abv ? `${d.abv}%` : (guide?.abv || '');
+      const style = guide?.style || inferred.style || rawCategory;
+      const description = rawDesc || guide?.desc || inferred.desc;
+      const isBeer = BEER_REGEX.test(`${name} ${style} ${description}`);
+
+      return { name, style, description, abv: abvVal ? `${abvVal} ABV` : '', price, isBeer };
     }
 
     function renderPubBar() {
       pubBar.innerHTML = pubs.map((p) => {
         const dist = p._distance != null ? ` (${p._distance.toFixed(1)} mi)` : '';
-        const active = p.id === selectedPubId ? 'active' : '';
+        const active = String(p.id) === String(selectedPubId) ? 'active' : '';
         return `<button class="pub-chip ${active}" data-id="${p.id}">${p.name}${dist}</button>`;
       }).join('');
 
@@ -242,7 +312,7 @@
       const query = searchInput.value.trim().toLowerCase();
       const drinks = (pub.taps || []).map(normalizeDrink).filter((d) => {
         if (currentFilter === 'beers' && !d.isBeer) return false;
-        if (query && !`${d.name} ${d.category} ${d.description}`.toLowerCase().includes(query)) return false;
+        if (query && !`${d.name} ${d.style} ${d.description} ${d.abv}`.toLowerCase().includes(query)) return false;
         return true;
       });
 
@@ -260,12 +330,12 @@
               <div class="beer-name">${d.name}</div>
               ${d.price ? `<div class="price">${d.price}</div>` : ''}
             </div>
-            ${d.description ? `<p class="desc" style="margin-top:6px;">${d.description}</p>` : ''}
+            <div class="meta">
+              ${d.style ? `<span class="badge-style">${d.style}</span>` : ''}
+              ${d.abv ? `<span class="badge-abv">${d.abv}</span>` : ''}
+            </div>
           </div>
-          <div class="meta">
-            ${d.category ? `<span class="badge">${d.category}</span>` : ''}
-            ${d.abv ? `<span class="badge">${d.abv}</span>` : ''}
-          </div>
+          ${d.description ? `<p class="desc">${d.description}</p>` : ''}
         </article>
       `).join('');
     }

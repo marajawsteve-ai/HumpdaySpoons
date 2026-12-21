@@ -1168,5 +1168,155 @@
     "style": "Winter Ale",
     "abv": "4.0%",
     "desc": "Festive ruby ale packed with rich seasonal fruit, warming spices, and smooth malts."
+  },
+  "Greene King Abbot Reserve": {
+    "style": "Strong Ale",
+    "abv": "6.5%",
+    "desc": "A rich, complex strong ale offering luscious fruit cake flavours and a warming, vinous finish."
+  },
+  "Antica Sambuca Raspberry": {
+    "style": "Liqueur",
+    "abv": "38.0%",
+    "desc": "Vibrant Italian liqueur combining sweet aniseed notes with a juicy, tart burst of ripe raspberry."
+  },
+  "Antica Sambuca Black": {
+    "style": "Liqueur",
+    "abv": "38.0%",
+    "desc": "Smooth and striking dark sambuca delivering intense sweet liquorice flavours with a warming herbal kick."
+  },
+  "Antica Sambuca Apple": {
+    "style": "Liqueur",
+    "abv": "38.0%",
+    "desc": "Crisp green apple character perfectly balanced with traditional sweet, herbal Italian aniseed."
+  },
+  "Salcombe - Island Street Porter": {
+    "style": "Porter",
+    "abv": "5.9%",
+    "desc": "Dark and luxurious with deep notes of roasted coffee, dark chocolate, and subtle smoky undertones."
+  },
+  "Batemans - Rosey Nosey": {
+    "style": "Winter Ale",
+    "abv": "4.9%",
+    "desc": "A comforting winter warmer featuring rich fruit flavours, subtle spices, and a satisfyingly malty finish."
+  },
+  "Ramsgate - Gadds' She Sells Seashells": {
+    "style": "Bitter",
+    "abv": "4.2%",
+    "desc": "A refreshing coastal bitter balancing biscuity malt sweetness with a zesty, herbal hop bitterness."
+  },
+  "Exmoor - Gold": {
+    "style": "Golden Ale",
+    "abv": "4.5%",
+    "desc": "A crisp, refreshing golden ale bursting with zesty citrus hop aromas and a clean finish."
+  },
+  "Acorn - Noel": {
+    "style": "Winter Ale",
+    "abv": "4.4%",
+    "desc": "Festive ruby ale boasting rich spiced fruit aromas, warming malt flavours, and a gentle hop bite."
+  },
+  "Blue Moon": {
+    "style": "Wheat Beer",
+    "abv": "5.4%",
+    "desc": "An unfiltered Belgian-style witbier brewed with Valencia orange peel for a creamy, zesty finish."
+  },
+  "Oakham - Citra": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "Light golden ale packed with punchy tropical fruit, grapefruit, and lychee hop characteristics."
+  },
+  "Gwynt Happy Daze": {
+    "style": "Medium Cider",
+    "abv": "4.5%",
+    "desc": "An easy-drinking, refreshing Welsh craft cider offering a crisp, appley tang and smooth finish."
+  },
+  "Purple Moose High Hops": {
+    "style": "Pale Ale",
+    "abv": "4.8%",
+    "desc": "Welsh pale ale loaded with aromatic New World hops, delivering citrus, pine, and floral notes."
+  },
+  "Healeys Rattler Original": {
+    "style": "Cloudy Cider",
+    "abv": "6.0%",
+    "desc": "A traditional Cornish cloudy cider delivering a punchy, crisp, and refreshing bittersweet apple bite."
+  },
+  "Ballantine's Finest Blended Scotch Whisky": {
+    "style": "Blended Whisky",
+    "abv": "40.0%",
+    "desc": "Smooth and complex Scotch featuring subtle hints of milk chocolate, red apple, and vanilla."
+  },
+  "Absolut": {
+    "style": "Vodka",
+    "abv": "40.0%",
+    "desc": "Clean and smooth Swedish vodka with a rich, full-bodied character and a subtle grainy finish."
+  },
+  "The Kraken Black Spiced Rum Black Cherry & Madagascan Vanilla": {
+    "style": "Spiced Rum",
+    "abv": "40.0%",
+    "desc": "Bold spiced rum infused with luscious black cherry and aromatic, sweet Madagascan vanilla."
+  },
+  "WKD Blue": {
+    "style": "Ready to Drink",
+    "abv": "4.0%",
+    "desc": "Vibrant and sweet alcopop featuring a distinctly fruity, refreshing mixed citrus flavour profile."
+  },
+  "Cockburn’s Ruby Port": {
+    "style": "Port",
+    "abv": "19.0%",
+    "desc": "Rich and robust ruby port overflowing with vibrant red fruit, plum, and sweet berry flavours."
+  },
+  "BrewDog Punk AF - Low alcohol": {
+    "style": "Low Alcohol IPA",
+    "abv": "0.5%",
+    "desc": "All the punchy tropical fruit and grassy hop bitterness of an IPA, without the alcohol."
+  },
+  "Belhaven 80 Shilling": {
+    "style": "Scottish Ale",
+    "abv": "3.9%",
+    "desc": "Classic Scottish heavy ale offering rich caramel malt sweetness, balanced by a gentle, earthy bitterness."
+  },
+  "Whisky Cask": {
+    "style": "Cask Ale",
+    "abv": "4.0%",
+    "desc": "Traditional cask-conditioned ale aged or inspired by whisky casks, offering subtle oak and malt notes."
+  },
+  "Milestone - Donner & Blitzed": {
+    "style": "Dark Ale",
+    "abv": "4.2%",
+    "desc": "Deeply satisfying dark ale with rich roasted malt flavours, hints of dark chocolate, and spicy hops."
+  },
+  "Stewart - Holly Jolly": {
+    "style": "Winter Ale",
+    "abv": "4.2%",
+    "desc": "Festive seasonal ale delivering comforting spiced malt notes, subtle fruitiness, and a clean finish."
+  },
+  "Stewart - Stewart's 80/-": {
+    "style": "Scottish Ale",
+    "abv": "4.2%",
+    "desc": "Traditional Edinburgh heavy featuring a smooth malt-forward profile, toffee notes, and a gentle hop bite."
+  },
+  "Seven Bro7hers Buzz": {
+    "style": "Session IPA",
+    "abv": "4.5%",
+    "desc": "Hoppy and refreshing session IPA bursting with bright citrus and tropical fruit aromas."
+  },
+  "Loch Lomond Bravehop": {
+    "style": "Pale Ale",
+    "abv": "4.2%",
+    "desc": "Crisp Scottish pale ale showcasing fresh piney hop notes, biscuit malt, and a zesty finish."
+  },
+  "Stewart New Relic": {
+    "style": "IPA",
+    "abv": "3.8%",
+    "desc": "Light and aromatic IPA loaded with contemporary hops for zesty citrus and floral refreshment."
+  },
+  "Stewart - Edinburgh Black": {
+    "style": "Stout",
+    "abv": "4.5%",
+    "desc": "Smooth dark stout offering comforting notes of roasted coffee, dark cocoa, and a creamy mouthfeel."
+  },
+  "Stewart Hazy IPA": {
+    "style": "Hazy IPA",
+    "abv": "5.0%",
+    "desc": "Juicy and unfiltered IPA brimming with succulent tropical fruit flavours and a soft, hazy mouthfeel."
   }
 }

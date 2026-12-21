@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20T19:35:08.799Z",
+  "last_updated": "2026-12-21T18:07:29.751Z",
   "pubs": [
     {
       "id": 26,
@@ -8,6 +8,14 @@
       "lat": null,
       "lng": null,
       "taps": [
+        {
+          "name": "Greene King Abbot Reserve",
+          "units": 1.846,
+          "productId": 10000009762,
+          "price": 1.7,
+          "ppu": 0.9209100758396532,
+          "currency": "GBP"
+        },
         {
           "name": "Stowford Press Apple cider",
           "units": 2.556,
@@ -33,27 +41,11 @@
           "currency": "GBP"
         },
         {
-          "name": "Greene King IPA",
-          "units": 1.9312,
-          "productId": 10000155040,
-          "price": 1.99,
-          "ppu": 1.030447390223695,
-          "currency": "GBP"
-        },
-        {
           "name": "Titanic - Plum Porter",
           "units": 2.7832000000000003,
           "productId": 100001341864509,
           "price": 2.89,
           "ppu": 1.03837309571716,
-          "currency": "GBP"
-        },
-        {
-          "name": "Greene King Abbot Ale",
-          "units": 2.84,
-          "productId": 10000000315,
-          "price": 2.99,
-          "ppu": 1.0528169014084507,
           "currency": "GBP"
         },
         {
@@ -1193,6 +1185,30 @@
           "currency": "GBP"
         },
         {
+          "name": "Antica Sambuca Raspberry",
+          "units": 0.95,
+          "productId": 10000000376,
+          "price": 3.57,
+          "ppu": 3.7578947368421054,
+          "currency": "GBP"
+        },
+        {
+          "name": "Antica Sambuca Black",
+          "units": 0.95,
+          "productId": 10000000375,
+          "price": 3.57,
+          "ppu": 3.7578947368421054,
+          "currency": "GBP"
+        },
+        {
+          "name": "Antica Sambuca Apple",
+          "units": 0.95,
+          "productId": 10000003480,
+          "price": 3.57,
+          "ppu": 3.7578947368421054,
+          "currency": "GBP"
+        },
+        {
           "name": "VK Blue",
           "units": 0.935,
           "productId": 10000164046,
@@ -1538,6 +1554,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Salcombe - Island Street Porter",
+          "units": 3.3512000000000004,
+          "productId": 100001341882236,
+          "price": 3.19,
+          "ppu": 0.9518978276438289,
+          "currency": "GBP"
+        },
+        {
           "name": "Theakston - Old Peculier",
           "units": 3.1807999999999996,
           "productId": 100001341881278,
@@ -1610,25 +1634,9 @@
           "currency": "GBP"
         },
         {
-          "name": "Exmoor - Exmas",
-          "units": 2.84,
-          "productId": 1000013418610726,
-          "price": 3.19,
-          "ppu": 1.1232394366197183,
-          "currency": "GBP"
-        },
-        {
           "name": "Batemans - Rosey Nosey",
           "units": 2.7832000000000003,
           "productId": 100001341862308,
-          "price": 3.19,
-          "ppu": 1.1461626904282838,
-          "currency": "GBP"
-        },
-        {
-          "name": "Titanic - Plum Porter",
-          "units": 2.7832000000000003,
-          "productId": 100001341864509,
           "price": 3.19,
           "ppu": 1.1461626904282838,
           "currency": "GBP"
@@ -1639,14 +1647,6 @@
           "productId": 1000013418611631,
           "price": 3.19,
           "ppu": 1.1949355708720408,
-          "currency": "GBP"
-        },
-        {
-          "name": "Greene King Abbot Ale",
-          "units": 1.42,
-          "productId": 10000000315,
-          "price": 1.7,
-          "ppu": 1.1971830985915493,
           "currency": "GBP"
         },
         {
@@ -1663,6 +1663,22 @@
           "productId": 10000000129,
           "price": 3.22,
           "ppu": 1.2456479690522244,
+          "currency": "GBP"
+        },
+        {
+          "name": "Exmoor - Gold",
+          "units": 2.556,
+          "productId": 100000011111280,
+          "price": 3.19,
+          "ppu": 1.2480438184663536,
+          "currency": "GBP"
+        },
+        {
+          "name": "Acorn - Noel",
+          "units": 2.556,
+          "productId": 100000011116118,
+          "price": 3.19,
+          "ppu": 1.2480438184663536,
           "currency": "GBP"
         },
         {
@@ -1810,14 +1826,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Black Hole - Asteroid",
-          "units": 2.272,
-          "productId": 100000011111622,
-          "price": 3.19,
-          "ppu": 1.404049295774648,
-          "currency": "GBP"
-        },
-        {
           "name": "Madri",
           "units": 3.0359999999999996,
           "productId": 10000159034,
@@ -1839,6 +1847,14 @@
           "productId": 10000144237,
           "price": 4.15,
           "ppu": 1.4310344827586208,
+          "currency": "GBP"
+        },
+        {
+          "name": "Elgood’s - A Christmoose Carol",
+          "units": 2.2152,
+          "productId": 1000000111112436,
+          "price": 3.19,
+          "ppu": 1.4400505597688698,
           "currency": "GBP"
         },
         {
@@ -2335,14 +2351,6 @@
           "productId": 10000048194,
           "price": 4.77,
           "ppu": 2.168181818181818,
-          "currency": "GBP"
-        },
-        {
-          "name": "Au Vodka Miami mango",
-          "units": 1.7600000000000002,
-          "productId": 10000163043,
-          "price": 3.85,
-          "ppu": 2.1874999999999996,
           "currency": "GBP"
         },
         {
@@ -4644,11 +4652,27 @@
           "currency": "GBP"
         },
         {
+          "name": "Worthington’s Creamflow",
+          "units": 1.9312,
+          "productId": 10000156945,
+          "price": 1.99,
+          "ppu": 1.030447390223695,
+          "currency": "GBP"
+        },
+        {
           "name": "Greene King Ruddles Best",
           "units": 1.9312,
           "productId": 10000159193,
           "price": 1.99,
           "ppu": 1.030447390223695,
+          "currency": "GBP"
+        },
+        {
+          "name": "Milestone - Donner & Blitzed",
+          "units": 3.0672,
+          "productId": 1000013418712051,
+          "price": 3.19,
+          "ppu": 1.040036515388628,
           "currency": "GBP"
         },
         {
@@ -4705,14 +4729,6 @@
           "productId": 10000000129,
           "price": 3.22,
           "ppu": 1.2456479690522244,
-          "currency": "GBP"
-        },
-        {
-          "name": "Mauldons - Ho Ho Hops",
-          "units": 2.556,
-          "productId": 1000000111112419,
-          "price": 3.19,
-          "ppu": 1.2480438184663536,
           "currency": "GBP"
         },
         {
@@ -6157,14 +6173,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Thornbridge - Jaipur",
-          "units": 3.3512000000000004,
-          "productId": 1000013418912391,
-          "price": 2.99,
-          "ppu": 0.892217713058009,
-          "currency": "GBP"
-        },
-        {
           "name": "Bud Light",
           "units": 1.9312,
           "productId": 10000159192,
@@ -6250,6 +6258,14 @@
           "productId": 10000036413,
           "price": 2.89,
           "ppu": 1.2720070422535212,
+          "currency": "GBP"
+        },
+        {
+          "name": "Marston’s - Wainwright Gold",
+          "units": 2.3287999999999998,
+          "productId": 1000000111111689,
+          "price": 2.99,
+          "ppu": 1.2839230504981107,
           "currency": "GBP"
         },
         {
@@ -6346,14 +6362,6 @@
           "productId": 10000000413,
           "price": 4.15,
           "ppu": 1.3833333333333335,
-          "currency": "GBP"
-        },
-        {
-          "name": "Oakham - JHB",
-          "units": 2.1584,
-          "productId": 10000001111754,
-          "price": 2.99,
-          "ppu": 1.3852853965900669,
           "currency": "GBP"
         },
         {
@@ -7926,6 +7934,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Guinness",
+          "units": 2.3287999999999998,
+          "productId": 10000000311,
+          "price": 3.99,
+          "ppu": 1.71332875300584,
+          "currency": "GBP"
+        },
+        {
           "name": "Shiraz - Grant Burge Barossa Ink ",
           "units": 3.625,
           "productId": 10000155892,
@@ -8278,6 +8294,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Thatchers Blood Orange",
+          "units": 1.7,
+          "productId": 10000163765,
+          "price": 3.9,
+          "ppu": 2.2941176470588234,
+          "currency": "GBP"
+        },
+        {
           "name": "Glenfiddich 12-year-old",
           "units": 2,
           "productId": 10000000349,
@@ -8307,6 +8331,14 @@
           "productId": 10000162774,
           "price": 4.6,
           "ppu": 2.3,
+          "currency": "GBP"
+        },
+        {
+          "name": "Jose Cuervo Especial Silver tequila",
+          "units": 0.875,
+          "productId": 10000158989,
+          "price": 2.1,
+          "ppu": 2.4,
           "currency": "GBP"
         },
         {
@@ -8911,19 +8943,11 @@
           "currency": "GBP"
         },
         {
-          "name": "Stonehenge - Great Bustard",
-          "units": 2.7264,
-          "productId": 100001341861016,
+          "name": "Stonehenge - Danish Dynamite",
+          "units": 2.84,
+          "productId": 100001341861015,
           "price": 3.19,
-          "ppu": 1.1700410798122065,
-          "currency": "GBP"
-        },
-        {
-          "name": "JW Lees - Plum Pudding",
-          "units": 2.7264,
-          "productId": 100001341861425,
-          "price": 3.19,
-          "ppu": 1.1700410798122065,
+          "ppu": 1.1232394366197183,
           "currency": "GBP"
         },
         {
@@ -8999,14 +9023,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Hook Norton - Greedy Goose",
-          "units": 2.3855999999999997,
-          "productId": 100000011112170,
-          "price": 3.19,
-          "ppu": 1.3371898054996647,
-          "currency": "GBP"
-        },
-        {
           "name": "Mad Squirrel $umo",
           "units": 2.6696,
           "productId": 10000162708,
@@ -9047,6 +9063,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Adnams - Ghost Ship",
+          "units": 2.3287999999999998,
+          "productId": 1000000111124,
+          "price": 3.19,
+          "ppu": 1.3698041909996566,
+          "currency": "GBP"
+        },
+        {
           "name": "Mount Rozier Pinot Noir Reserve",
           "units": 9.375,
           "productId": 10000160705,
@@ -9076,14 +9100,6 @@
           "productId": 10000000413,
           "price": 4.15,
           "ppu": 1.3833333333333335,
-          "currency": "GBP"
-        },
-        {
-          "name": "Growling Dog Tropical IPA",
-          "units": 3.3,
-          "productId": 10000146391,
-          "price": 4.57,
-          "ppu": 1.384848484848485,
           "currency": "GBP"
         },
         {
@@ -9148,6 +9164,14 @@
           "productId": 10000162533,
           "price": 3.29,
           "ppu": 1.4480633802816902,
+          "currency": "GBP"
+        },
+        {
+          "name": "Oakham - JHB",
+          "units": 2.1584,
+          "productId": 10000001111754,
+          "price": 3.19,
+          "ppu": 1.4779466271312083,
           "currency": "GBP"
         },
         {
@@ -10344,6 +10368,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Vale - Gravitas",
+          "units": 2.7264,
+          "productId": 100001341861144,
+          "price": 3.29,
+          "ppu": 1.2067194835680752,
+          "currency": "GBP"
+        },
+        {
           "name": "BrewDog Elvis Juice",
           "units": 2.86,
           "productId": 10000161655,
@@ -10445,6 +10477,14 @@
           "productId": 10000004901,
           "price": 2.95,
           "ppu": 1.3667531504818387,
+          "currency": "GBP"
+        },
+        {
+          "name": "Rooster’s - Scoundrel",
+          "units": 2.3855999999999997,
+          "productId": 1000000111112124,
+          "price": 3.29,
+          "ppu": 1.3791079812206575,
           "currency": "GBP"
         },
         {
@@ -11229,14 +11269,6 @@
           "productId": 10000160827,
           "price": 4.77,
           "ppu": 2.7257142857142855,
-          "currency": "GBP"
-        },
-        {
-          "name": "Limoncello",
-          "units": 0.75,
-          "productId": 10000159124,
-          "price": 2.1,
-          "ppu": 2.8000000000000003,
           "currency": "GBP"
         },
         {

@@ -1363,5 +1363,15 @@
     "style": "Bitter",
     "abv": "4.0%",
     "desc": "An easy-drinking, traditional copper-coloured bitter featuring pleasant nutty malts and a gentle hop bitterness."
+  },
+  "Oakham - Below Zero": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "A crisp and refreshing golden ale featuring vibrant citrus hop aromas and a zesty finish."
+  },
+  "Hogs Back - Surrey Nirvana": {
+    "style": "Session IPA",
+    "abv": "4.0%",
+    "desc": "An aromatic English IPA packed with tropical fruit flavours, floral notes and a smooth bitterness."
   }
 }

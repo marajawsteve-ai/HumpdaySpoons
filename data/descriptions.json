@@ -1318,5 +1318,50 @@
     "style": "Hazy IPA",
     "abv": "5.0%",
     "desc": "Juicy and unfiltered IPA brimming with succulent tropical fruit flavours and a soft, hazy mouthfeel."
+  },
+  "Williams Bros Joker IPA": {
+    "style": "IPA",
+    "abv": "5.0%",
+    "desc": "A punchy, citrus-forward IPA with bold tropical fruit notes and a crisp, refreshing bitter finish."
+  },
+  "Fierce IPA": {
+    "style": "IPA",
+    "abv": "4.5%",
+    "desc": "A vibrant and modern craft IPA packed with juicy stone fruit and zesty hop aromas."
+  },
+  "Siren Paloma Gose": {
+    "style": "Gose",
+    "abv": "3.6%",
+    "desc": "A tart, refreshing sour beer brewed with grapefruit, lime, and sea salt for a zesty kick."
+  },
+  "Harviestoun - Bitter & Twisted": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "A zesty, refreshing golden ale bursting with spicy, lemony hop flavours and a crisp bite."
+  },
+  "Exmoor - Exmas": {
+    "style": "Winter Ale",
+    "abv": "4.8%",
+    "desc": "A rich, warming seasonal ale with deep malty flavours and subtle festive spicy undertones."
+  },
+  "Vale - Gravitas": {
+    "style": "Golden Ale",
+    "abv": "4.8%",
+    "desc": "A well-balanced golden beer offering delightful floral aromas and a smooth, citrus-led finish."
+  },
+  "Oakham - Bishops Farewell": {
+    "style": "Strong Bitter",
+    "abv": "4.6%",
+    "desc": "A complex, fruity strong bitter with a rich malt backbone and a satisfyingly dry finish."
+  },
+  "Marston’s - Wainwright Gold": {
+    "style": "Golden Ale",
+    "abv": "4.1%",
+    "desc": "A light, refreshing golden ale with subtle sweet citrus fruit flavours and a clean finish."
+  },
+  "Stonehenge - Pigswill": {
+    "style": "Bitter",
+    "abv": "4.0%",
+    "desc": "An easy-drinking, traditional copper-coloured bitter featuring pleasant nutty malts and a gentle hop bitterness."
   }
 }

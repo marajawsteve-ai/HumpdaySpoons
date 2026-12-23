@@ -1,4 +1,31 @@
 {
+  "0": {
+    "Falstaff - Smiling Assassin": {
+      "style": "Bitter",
+      "abv": "6.0%",
+      "desc": "A deceptively smooth strong bitter packed with rich malt flavors and a dangerously drinkable finish."
+    },
+    "Pheasantry - Dancing Dragonfly": {
+      "style": "Golden Ale",
+      "abv": "3.8%",
+      "desc": "A light, refreshing golden ale bursting with delicate floral aromas and zesty citrus hop notes."
+    },
+    "Lymestone - Ein Stein": {
+      "style": "Wheat Beer",
+      "abv": "5.0%",
+      "desc": "A traditional German-style wheat beer offering crisp banana esters and refreshing clove undertones."
+    },
+    "Elgood’s - Christmoose Carol": {
+      "style": "Winter Ale",
+      "abv": "4.2%",
+      "desc": "A festive dark ale featuring warming spiced notes, rich dark fruit, and a comforting malty sweetness."
+    },
+    "Ringwood - Fortyniner": {
+      "style": "Golden Ale",
+      "abv": "4.9%",
+      "desc": "A well-balanced golden ale with a rich malt backbone and a satisfying, fruity hop bitterness."
+    }
+  },
   "Stowford Press Apple cider": {
     "style": "Medium Apple Cider",
     "abv": "4.5%",

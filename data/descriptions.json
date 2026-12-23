@@ -1400,5 +1400,55 @@
     "style": "Session IPA",
     "abv": "4.0%",
     "desc": "An aromatic English IPA packed with tropical fruit flavours, floral notes and a smooth bitterness."
+  },
+  "Falstaff - Smiling Assassin": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "A refreshing golden ale featuring bright citrus hops and a clean, crisp bitter finish."
+  },
+  "Pheasantry - Dancing Dragonfly": {
+    "style": "Pale Ale",
+    "abv": "3.9%",
+    "desc": "A light and zesty pale ale packed with aromatic floral and tropical fruit hop notes."
+  },
+  "Lymestone - Ein Stein": {
+    "style": "German-Style Lager",
+    "abv": "5.0%",
+    "desc": "A crisp, refreshing lager brewed with continental hops for a smooth and satisfying malt profile."
+  },
+  "Elgood’s - Christmoose Carol": {
+    "style": "Winter Ale",
+    "abv": "4.0%",
+    "desc": "A festive ruby ale offering rich malt flavours balanced with warming seasonal spices."
+  },
+  "Loddon - Hocus Pocus": {
+    "style": "Bitter",
+    "abv": "3.8%",
+    "desc": "A copper-coloured session bitter with subtle herbal hop aromas and a gentle, dry finish."
+  },
+  "Rudgate - Evil Elf": {
+    "style": "Festive Ale",
+    "abv": "4.5%",
+    "desc": "A dark, ruby-red winter ale delivering rich caramel sweetness and a comforting, spiced aroma."
+  },
+  "Twickenham - Grandstand Bitter": {
+    "style": "Traditional Bitter",
+    "abv": "3.7%",
+    "desc": "A classic English session bitter featuring earthy hop notes and a well-balanced malt backbone."
+  },
+  "Ringwood - Fortyniner": {
+    "style": "Strong Bitter",
+    "abv": "4.9%",
+    "desc": "A golden-amber ale with a fruity aroma, rich maltiness, and a delightfully bitter finish."
+  },
+  "Twickenham - Winter Warmer": {
+    "style": "Winter Ale",
+    "abv": "4.4%",
+    "desc": "A robust, deeply comforting dark ale brimming with rich malt and subtle warming spices."
+  },
+  "Windsor & Eton - Guardsman": {
+    "style": "Best Bitter",
+    "abv": "4.2%",
+    "desc": "A traditional copper-hued bitter boasting biscuity malts and a refreshing, aromatic hop bitterness."
   }
 }

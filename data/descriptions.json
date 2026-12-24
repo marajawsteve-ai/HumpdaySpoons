@@ -1450,5 +1450,60 @@
     "style": "Best Bitter",
     "abv": "4.2%",
     "desc": "A traditional copper-hued bitter boasting biscuity malts and a refreshing, aromatic hop bitterness."
+  },
+  "Bradfield - Farmers Belgian Blue": {
+    "style": "Fruit Ale",
+    "abv": "4.9%",
+    "desc": "A refreshing blonde ale infused with dark fruit, offering a subtle sweetness and crisp finish."
+  },
+  "Wychwood - Hobgoblin Gold": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "A zesty golden beer combining citrus hop aromas with a smooth, refreshing biscuity malt profile."
+  },
+  "Exmoor - Beast": {
+    "style": "Strong Ale",
+    "abv": "6.0%",
+    "desc": "A powerful, dark ruby ale packed with rich roasted malt flavors and a lingering bitter finish."
+  },
+  "Oakham - Green Devil IPA": {
+    "style": "IPA",
+    "abv": "6.0%",
+    "desc": "A heavily hopped golden IPA bursting with tropical fruit aromas, pine, and a sharp bitterness."
+  },
+  "Hop Union - Moose River": {
+    "style": "American Pale Ale",
+    "abv": "4.0%",
+    "desc": "An easy-drinking pale ale featuring vibrant citrus hop notes and a clean, refreshing malt base."
+  },
+  "Hook Norton - Old Hooky": {
+    "style": "Traditional Bitter",
+    "abv": "4.6%",
+    "desc": "A classic amber ale with a balanced mix of fruity hop aromas and rich, caramel malt sweetness."
+  },
+  "Black Hole - Asteroid": {
+    "style": "Bitter",
+    "abv": "4.2%",
+    "desc": "A well-balanced golden bitter offering crisp floral hop notes and a gentle, satisfying malt backbone."
+  },
+  "The Famous Grouse": {
+    "style": "Blended Scotch Whisky",
+    "abv": "40.0%",
+    "desc": "A smooth, well-rounded blend featuring hints of candied fruits, buttery shortbread, and gentle oak spice."
+  },
+  "Twickenham - Naked Ladies": {
+    "style": "Golden Ale",
+    "abv": "4.4%",
+    "desc": "A crisp, refreshing golden beer with delightful citrus fruit aromas and a pleasant, dry hop finish."
+  },
+  "Crafty Brewing - Loxhill Biscuit": {
+    "style": "Specialty Ale",
+    "abv": "4.3%",
+    "desc": "A comforting amber ale brewed with local biscuits, delivering rich malt character and subtle sweetness."
+  },
+  "Pheasantry - Merry Christmas IPA": {
+    "style": "Seasonal IPA",
+    "abv": "5.0%",
+    "desc": "A festive IPA combining warming winter spices with vibrant, citrusy hop flavors and a bold finish."
   }
 }

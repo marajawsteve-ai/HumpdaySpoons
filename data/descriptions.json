@@ -1,29 +1,24 @@
 {
   "0": {
-    "Falstaff - Smiling Assassin": {
-      "style": "Bitter",
-      "abv": "6.0%",
-      "desc": "A deceptively smooth strong bitter packed with rich malt flavors and a dangerously drinkable finish."
+    "Broadoak Moonshine": {
+      "style": "Traditional Cider",
+      "abv": "7.5%",
+      "desc": "A potent, straw-coloured traditional Somerset cider offering a deceptively smooth and sharp apple bite."
     },
-    "Pheasantry - Dancing Dragonfly": {
-      "style": "Golden Ale",
-      "abv": "3.8%",
-      "desc": "A light, refreshing golden ale bursting with delicate floral aromas and zesty citrus hop notes."
+    "Lilleys Cider Pineapple": {
+      "style": "Fruit Cider",
+      "abv": "4.0%",
+      "desc": "Sweet and exotic fruit cider bursting with vibrant, juicy pineapple flavours and a refreshing finish."
     },
-    "Lymestone - Ein Stein": {
-      "style": "Wheat Beer",
-      "abv": "5.0%",
-      "desc": "A traditional German-style wheat beer offering crisp banana esters and refreshing clove undertones."
+    "St Austell - Hicks": {
+      "style": "Strong Ale",
+      "abv": "5.6%",
+      "desc": "A classic Cornish strong ale with rich malt tones, dried fruit notes, and a warming bitterness."
     },
-    "Elgood’s - Christmoose Carol": {
-      "style": "Winter Ale",
+    "Bowman - British IPA": {
+      "style": "English IPA",
       "abv": "4.2%",
-      "desc": "A festive dark ale featuring warming spiced notes, rich dark fruit, and a comforting malty sweetness."
-    },
-    "Ringwood - Fortyniner": {
-      "style": "Golden Ale",
-      "abv": "4.9%",
-      "desc": "A well-balanced golden ale with a rich malt backbone and a satisfying, fruity hop bitterness."
+      "desc": "A traditional, well-balanced golden IPA featuring earthy hop aromas and a crisp, citrusy finish."
     }
   },
   "Stowford Press Apple cider": {

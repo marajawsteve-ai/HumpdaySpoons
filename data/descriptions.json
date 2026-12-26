@@ -1500,5 +1500,55 @@
     "style": "Seasonal IPA",
     "abv": "5.0%",
     "desc": "A festive IPA combining warming winter spices with vibrant, citrusy hop flavors and a bold finish."
+  },
+  "Broadoak Moonshine": {
+    "style": "Traditional Perry",
+    "abv": "7.5%",
+    "desc": "A deceptively smooth, strong traditional perry with a sweet, fruity pear aroma and crisp finish."
+  },
+  "Lymestone - Cherry Stone": {
+    "style": "Fruit Beer",
+    "abv": "5.5%",
+    "desc": "An innovative British ale infused with natural cherries, offering a tart and fruity flavour profile."
+  },
+  "Lilleys Cider Pineapple": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A delightfully refreshing medium cider packed with vibrant, juicy and exotic sweet pineapple flavours."
+  },
+  "Loch Lomond - Southern Summit": {
+    "style": "Pale Ale",
+    "abv": "4.0%",
+    "desc": "A modern session pale ale bursting with citrus hop aromas and a refreshing, bitter finish."
+  },
+  "St Austell - Hicks": {
+    "style": "Strong Ale",
+    "abv": "5.6%",
+    "desc": "A rich, full-bodied Cornish strong ale delivering deep malt flavours and spicy hop overtones."
+  },
+  "Bowman - British IPA": {
+    "style": "IPA",
+    "abv": "4.2%",
+    "desc": "A classic golden India Pale Ale featuring herbal hop notes and a well-balanced malt backbone."
+  },
+  "Sambrook’s - Block Party": {
+    "style": "American Pale Ale",
+    "abv": "4.5%",
+    "desc": "A hop-forward London pale ale showcasing tropical fruit aromas and a crisp, refreshing bitterness."
+  },
+  "Hogs Back - Tea": {
+    "style": "Traditional English Ale",
+    "abv": "4.2%",
+    "desc": "A brilliantly balanced amber ale known as Traditional English Ale, featuring earthy hops and malt."
+  },
+  "Flack Manor - Romsey Gold": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "A light, refreshing golden ale with subtle floral hop aromas and a clean, citrus finish."
+  },
+  "Flack Manor - Double Drop": {
+    "style": "Bitter",
+    "abv": "3.7%",
+    "desc": "A traditional Hampshire bitter brewed using a unique double-drop fermentation for exceptional clarity and flavour."
   }
 }

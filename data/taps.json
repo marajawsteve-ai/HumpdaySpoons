@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-27T15:34:46.185Z",
+  "last_updated": "2026-12-27T20:54:43.159Z",
   "pubs": [
     {
       "id": 26,
@@ -689,14 +689,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Jiddler's Tipple Swiss Roll Stout",
-          "units": 2.244,
-          "productId": 10000162518,
-          "price": 4.69,
-          "ppu": 2.090017825311943,
-          "currency": "GBP"
-        },
-        {
           "name": "Beck’s",
           "units": 1.1,
           "productId": 10000139489,
@@ -977,6 +969,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 5.07,
+          "ppu": 2.8971428571428572,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -988,14 +988,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 5.07,
-          "ppu": 2.8971428571428572,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 5.07,
           "ppu": 2.8971428571428572,
           "currency": "GBP"
@@ -1241,17 +1233,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 4.09,
           "ppu": 4.544444444444444,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 4.09,
           "ppu": 4.544444444444444,
           "currency": "GBP"
@@ -1530,14 +1522,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Exmoor - Beast",
-          "units": 1.8743999999999998,
-          "productId": 100001341901274,
-          "price": 1.75,
-          "ppu": 0.9336320956039267,
-          "currency": "GBP"
-        },
-        {
           "name": "Oakham - Green Devil IPA",
           "units": 1.704,
           "productId": 100001341901473,
@@ -1586,14 +1570,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Falstaff - Smiling Assassin",
-          "units": 2.9536,
-          "productId": 10000134187379,
-          "price": 3.19,
-          "ppu": 1.0800379198266523,
-          "currency": "GBP"
-        },
-        {
           "name": "Lymestone - Cherry Stone",
           "units": 2.9536,
           "productId": 10000134187605,
@@ -1618,35 +1594,11 @@
           "currency": "GBP"
         },
         {
-          "name": "Lymestone - Ein Stein",
-          "units": 2.84,
-          "productId": 100001341866357,
-          "price": 3.19,
-          "ppu": 1.1232394366197183,
-          "currency": "GBP"
-        },
-        {
-          "name": "Exmoor - Exmas",
-          "units": 2.84,
-          "productId": 1000013418610726,
-          "price": 3.19,
-          "ppu": 1.1232394366197183,
-          "currency": "GBP"
-        },
-        {
           "name": "Greene King Abbot Ale",
           "units": 1.42,
           "productId": 10000000315,
           "price": 1.7,
           "ppu": 1.1971830985915493,
-          "currency": "GBP"
-        },
-        {
-          "name": "Hook Norton - Old Hooky",
-          "units": 2.6127999999999996,
-          "productId": 10000134186504,
-          "price": 3.19,
-          "ppu": 1.2209124311083897,
           "currency": "GBP"
         },
         {
@@ -1663,14 +1615,6 @@
           "productId": 10000000129,
           "price": 3.22,
           "ppu": 1.2456479690522244,
-          "currency": "GBP"
-        },
-        {
-          "name": "Acorn - Noel",
-          "units": 2.556,
-          "productId": 100000011116118,
-          "price": 3.19,
-          "ppu": 1.2480438184663536,
           "currency": "GBP"
         },
         {
@@ -2530,6 +2474,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.65,
+          "ppu": 2.6571428571428575,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -2541,14 +2493,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 4.65,
-          "ppu": 2.6571428571428575,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.65,
           "ppu": 2.6571428571428575,
           "currency": "GBP"
@@ -2778,17 +2722,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
@@ -3075,14 +3019,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Whisky Cask",
-          "units": 1.9028,
-          "productId": 10000151987,
-          "price": 1.97,
-          "ppu": 1.035316375867143,
-          "currency": "GBP"
-        },
-        {
           "name": "Isle Of Skye - Blonde",
           "units": 3.124,
           "productId": 10000134187520,
@@ -3182,14 +3118,6 @@
           "name": "Stewart - Holly Jolly",
           "units": 2.4992,
           "productId": 100000011113280,
-          "price": 3.75,
-          "ppu": 1.5004801536491676,
-          "currency": "GBP"
-        },
-        {
-          "name": "Stewart - Stewart's 80/-",
-          "units": 2.4992,
-          "productId": 1000000111112224,
           "price": 3.75,
           "ppu": 1.5004801536491676,
           "currency": "GBP"
@@ -3384,6 +3312,14 @@
           "productId": 10000144237,
           "price": 4.89,
           "ppu": 1.686206896551724,
+          "currency": "GBP"
+        },
+        {
+          "name": "Stewart - Pentland IPA",
+          "units": 2.2152,
+          "productId": 100000011111002,
+          "price": 3.75,
+          "ppu": 1.69284940411701,
           "currency": "GBP"
         },
         {
@@ -4059,6 +3995,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 0.875,
+          "productId": 10000141807,
+          "price": 2.49,
+          "ppu": 2.845714285714286,
+          "currency": "GBP"
+        },
+        {
           "name": "Southern Comfort",
           "units": 0.875,
           "productId": 10000163321,
@@ -4083,11 +4027,11 @@
           "currency": "GBP"
         },
         {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "name": "Jose Cuervo Especial Silver tequila",
           "units": 0.875,
-          "productId": 10000141807,
-          "price": 2.49,
-          "ppu": 2.845714285714286,
+          "productId": 10000158989,
+          "price": 2.59,
+          "ppu": 2.96,
           "currency": "GBP"
         },
         {
@@ -4115,11 +4059,11 @@
           "currency": "GBP"
         },
         {
-          "name": "Jose Cuervo Especial Silver tequila",
-          "units": 0.875,
-          "productId": 10000158989,
-          "price": 2.59,
-          "ppu": 2.96,
+          "name": "Fireball cinnamon whisky liqueur",
+          "units": 0.825,
+          "productId": 10000023785,
+          "price": 2.49,
+          "ppu": 3.0181818181818185,
           "currency": "GBP"
         },
         {
@@ -4134,14 +4078,6 @@
           "name": "Fireball Cinnamon Whisky liqueur",
           "units": 0.825,
           "productId": 10000163333,
-          "price": 2.49,
-          "ppu": 3.0181818181818185,
-          "currency": "GBP"
-        },
-        {
-          "name": "Fireball cinnamon whisky liqueur",
-          "units": 0.825,
-          "productId": 10000023785,
           "price": 2.49,
           "ppu": 3.0181818181818185,
           "currency": "GBP"
@@ -4371,17 +4307,17 @@
           "currency": "GBP"
         },
         {
-          "name": "El Sueño MODA Pineapple Tequila",
+          "name": "Strikabomb",
           "units": 0.875,
-          "productId": 10000159511,
+          "productId": 10000118067,
           "price": 3.45,
           "ppu": 3.942857142857143,
           "currency": "GBP"
         },
         {
-          "name": "Strikabomb",
+          "name": "El Sueño MODA Pineapple Tequila",
           "units": 0.875,
-          "productId": 10000118067,
+          "productId": 10000159511,
           "price": 3.45,
           "ppu": 3.942857142857143,
           "currency": "GBP"
@@ -4555,6 +4491,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Archers peach schnapps ",
+          "units": 0.45,
+          "productId": 10000014804,
+          "price": 2.49,
+          "ppu": 5.533333333333334,
+          "currency": "GBP"
+        },
+        {
           "name": "Malibu",
           "units": 0.45,
           "productId": 10000163317,
@@ -4566,14 +4510,6 @@
           "name": "Archers peach schnapps",
           "units": 0.45,
           "productId": 10000163308,
-          "price": 2.49,
-          "ppu": 5.533333333333334,
-          "currency": "GBP"
-        },
-        {
-          "name": "Archers peach schnapps ",
-          "units": 0.45,
-          "productId": 10000014804,
           "price": 2.49,
           "ppu": 5.533333333333334,
           "currency": "GBP"
@@ -4595,17 +4531,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Lacey's Vodkashake banana",
+          "name": "Tequila Rose strawberry cream liqueur",
           "units": 0.375,
-          "productId": 10000162261,
+          "productId": 10000135760,
           "price": 2.49,
           "ppu": 6.640000000000001,
           "currency": "GBP"
         },
         {
-          "name": "Tequila Rose strawberry cream liqueur",
+          "name": "Lacey's Vodkashake banana",
           "units": 0.375,
-          "productId": 10000135760,
+          "productId": 10000162261,
           "price": 2.49,
           "ppu": 6.640000000000001,
           "currency": "GBP"
@@ -5660,18 +5596,18 @@
           "currency": "GBP"
         },
         {
-          "name": "Gordon’s Pink Gin",
-          "units": 1.75,
-          "productId": 10000159246,
-          "price": 4.2,
-          "ppu": 2.4,
-          "currency": "GBP"
-        },
-        {
           "name": "Jose Cuervo Especial Silver tequila",
           "units": 0.875,
           "productId": 10000158989,
           "price": 2.1,
+          "ppu": 2.4,
+          "currency": "GBP"
+        },
+        {
+          "name": "Gordon’s Pink Gin",
+          "units": 1.75,
+          "productId": 10000159246,
+          "price": 4.2,
           "ppu": 2.4,
           "currency": "GBP"
         },
@@ -5724,6 +5660,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.65,
+          "ppu": 2.6571428571428575,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -5735,14 +5679,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 4.65,
-          "ppu": 2.6571428571428575,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.65,
           "ppu": 2.6571428571428575,
           "currency": "GBP"
@@ -5940,17 +5876,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
@@ -6320,6 +6256,14 @@
           "name": "Titanic - Black Ice",
           "units": 2.3287999999999998,
           "productId": 100000011111809,
+          "price": 2.99,
+          "ppu": 1.2839230504981107,
+          "currency": "GBP"
+        },
+        {
+          "name": "Twickenham - Red Sky",
+          "units": 2.3287999999999998,
+          "productId": 100000011112375,
           "price": 2.99,
           "ppu": 1.2839230504981107,
           "currency": "GBP"
@@ -7061,6 +7005,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.77,
+          "ppu": 2.7257142857142855,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -7072,14 +7024,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 4.77,
-          "ppu": 2.7257142857142855,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.77,
           "ppu": 2.7257142857142855,
           "currency": "GBP"
@@ -7269,17 +7213,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
@@ -8230,14 +8174,6 @@
           "currency": "GBP"
         },
         {
-          "name": "Teresa Rizzi Sparkling Rosé",
-          "units": 2.3,
-          "productId": 10000092028,
-          "price": 4.77,
-          "ppu": 2.0739130434782607,
-          "currency": "GBP"
-        },
-        {
           "name": "Villa Maria Private Bin Sauvignon Blanc",
           "units": 3,
           "productId": 10000161632,
@@ -8406,6 +8342,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.65,
+          "ppu": 2.6571428571428575,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -8417,14 +8361,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 4.65,
-          "ppu": 2.6571428571428575,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.65,
           "ppu": 2.6571428571428575,
           "currency": "GBP"
@@ -8614,17 +8550,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
@@ -9108,14 +9044,6 @@
           "productId": 10000162533,
           "price": 3.29,
           "ppu": 1.4480633802816902,
-          "currency": "GBP"
-        },
-        {
-          "name": "Oakham - JHB",
-          "units": 2.1584,
-          "productId": 10000001111754,
-          "price": 3.19,
-          "ppu": 1.4779466271312083,
           "currency": "GBP"
         },
         {
@@ -9751,6 +9679,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.65,
+          "ppu": 2.6571428571428575,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -9762,14 +9698,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000141739,
-          "price": 4.65,
-          "ppu": 2.6571428571428575,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.65,
           "ppu": 2.6571428571428575,
           "currency": "GBP"
@@ -9991,17 +9919,17 @@
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps",
+          "name": "Archers peach schnapps ",
           "units": 0.9,
-          "productId": 10000000337,
+          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
         },
         {
-          "name": "Archers peach schnapps ",
+          "name": "Archers peach schnapps",
           "units": 0.9,
-          "productId": 10000014804,
+          "productId": 10000000337,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"
@@ -10978,7 +10906,7 @@
         {
           "name": "Au Vodka juicy peach",
           "units": 1.7600000000000002,
-          "productId": 10000160829,
+          "productId": 10000160354,
           "price": 3.85,
           "ppu": 2.1874999999999996,
           "currency": "GBP"
@@ -10986,7 +10914,7 @@
         {
           "name": "Au Vodka juicy peach",
           "units": 1.7600000000000002,
-          "productId": 10000160354,
+          "productId": 10000160829,
           "price": 3.85,
           "ppu": 2.1874999999999996,
           "currency": "GBP"
@@ -11200,6 +11128,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Jack Daniel’s Tennessee Apple liqueur",
+          "units": 1.75,
+          "productId": 10000141807,
+          "price": 4.77,
+          "ppu": 2.7257142857142855,
+          "currency": "GBP"
+        },
+        {
           "name": "Strika",
           "units": 1.75,
           "productId": 10000120248,
@@ -11211,14 +11147,6 @@
           "name": "Jack Daniel’s Tennessee Apple liqueur",
           "units": 1.75,
           "productId": 10000160827,
-          "price": 4.77,
-          "ppu": 2.7257142857142855,
-          "currency": "GBP"
-        },
-        {
-          "name": "Jack Daniel’s Tennessee Apple liqueur",
-          "units": 1.75,
-          "productId": 10000141807,
           "price": 4.77,
           "ppu": 2.7257142857142855,
           "currency": "GBP"
@@ -11480,6 +11408,14 @@
           "currency": "GBP"
         },
         {
+          "name": "Archers peach schnapps ",
+          "units": 0.9,
+          "productId": 10000014804,
+          "price": 3.6,
+          "ppu": 4,
+          "currency": "GBP"
+        },
+        {
           "name": "Archers peach schnapps",
           "units": 0.9,
           "productId": 10000160797,
@@ -11491,14 +11427,6 @@
           "name": "Archers peach schnapps",
           "units": 0.9,
           "productId": 10000000337,
-          "price": 3.6,
-          "ppu": 4,
-          "currency": "GBP"
-        },
-        {
-          "name": "Archers peach schnapps ",
-          "units": 0.9,
-          "productId": 10000014804,
           "price": 3.6,
           "ppu": 4,
           "currency": "GBP"

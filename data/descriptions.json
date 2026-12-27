@@ -1,9 +1,34 @@
 {
   "0": {
     "Isle Of Skye - Blonde": {
-      "style": "Blonde Ale",
+      "style": "Golden Ale",
+      "abv": "4.0%",
+      "desc": "A refreshing golden ale with zesty citrus notes and a crisp, clean finish."
+    },
+    "Stewart - Pentland IPA": {
+      "style": "IPA",
+      "abv": "3.9%",
+      "desc": "A modern Scottish IPA packed with tropical fruit aromas and a pleasantly bitter finish."
+    },
+    "Titanic - Black Ice": {
+      "style": "Black IPA",
+      "abv": "4.6%",
+      "desc": "A striking dark ale combining roasted malt flavours with a punchy, hoppy kick."
+    },
+    "Twickenham - Red Sky": {
+      "style": "Red Ale",
+      "abv": "4.0%",
+      "desc": "A smooth red ale featuring caramel malt sweetness balanced by subtle floral hop bitterness."
+    },
+    "Triple FFF - Winter Sunset": {
+      "style": "Amber Ale",
       "abv": "4.2%",
-      "desc": "A refreshing, golden craft beer with citrus aromas and a crisp, clean, subtly bitter finish."
+      "desc": "A warming amber ale boasting rich toffee flavours and a comforting, spicy aroma."
+    },
+    "Lilleys Cider Raspberry Mojito": {
+      "style": "Fruit Cider",
+      "abv": "4.0%",
+      "desc": "A sweet, vibrant fruit cider infused with juicy raspberry, zesty lime, and fresh mint."
     }
   },
   "1": {

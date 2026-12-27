@@ -1,9 +1,31 @@
 {
   "0": {
-    "name": "Lilleys Cider Raspberry Mojito",
-    "style": "Fruit Cider",
-    "abv": "4.0%",
-    "desc": "A refreshing medium fruit cider bursting with juicy raspberry, zesty lime, and cool mint flavours."
+    "Isle Of Skye - Blonde": {
+      "style": "Blonde Ale",
+      "abv": "4.2%",
+      "desc": "A refreshing, golden craft beer with citrus aromas and a crisp, clean, subtly bitter finish."
+    }
+  },
+  "1": {
+    "Titanic - Black Ice": {
+      "style": "Black Currant Stout",
+      "abv": "4.2%",
+      "desc": "A dark, rich stout infused with tart blackcurrant for a fruity and complex flavour profile."
+    }
+  },
+  "2": {
+    "Triple FFF - Winter Sunset": {
+      "style": "Amber Ale",
+      "abv": "4.4%",
+      "desc": "A warming winter ale featuring rich caramel malt notes and a gently spiced, fruity finish."
+    }
+  },
+  "3": {
+    "Lilleys Cider Raspberry Mojito": {
+      "style": "Fruit Cider",
+      "abv": "4.0%",
+      "desc": "A vibrant, sweet cider bursting with juicy raspberry flavour and a refreshing hint of mint."
+    }
   },
   "Stowford Press Apple cider": {
     "style": "Medium Apple Cider",

@@ -1581,5 +1581,60 @@
     "style": "Bitter",
     "abv": "3.7%",
     "desc": "A traditional Hampshire bitter brewed using a unique double-drop fermentation for exceptional clarity and flavour."
+  },
+  "Welbeck Abbey - Cavendish": {
+    "style": "Amber Ale",
+    "abv": "3.8%",
+    "desc": "A traditional amber ale offering subtle malt sweetness and a delicately balanced, refreshing hop finish."
+  },
+  "Brains - Rev James Original": {
+    "style": "Welsh Bitter",
+    "abv": "4.5%",
+    "desc": "Rich and rewarding with a distinct blend of malted toffee, fruit notes, and a bitter finish."
+  },
+  "Morland - Old Speckled Hen": {
+    "style": "English Pale Ale",
+    "abv": "4.5%",
+    "desc": "A smooth, supremely balanced amber ale with rich malt flavours and a hint of fruity sweetness."
+  },
+  "Isle Of Skye - Blonde": {
+    "style": "Blonde Ale",
+    "abv": "4.0%",
+    "desc": "A crisp, zesty golden ale featuring citrus hop aromas and a light, refreshing malt body."
+  },
+  "Stewart - Edinburgh Gold": {
+    "style": "Golden Ale",
+    "abv": "4.8%",
+    "desc": "A bright, refreshing golden ale packed with vibrant citrus flavours and a clean, crisp finish."
+  },
+  "Titanic - Black Ice": {
+    "style": "Dark Mild",
+    "abv": "3.8%",
+    "desc": "A deceptively dark and refreshing brew with roasted malt characters and a surprisingly light body."
+  },
+  "Twickenham - Red Sky": {
+    "style": "Red Ale",
+    "abv": "4.0%",
+    "desc": "A ruby-red ale offering caramel malt complexity balanced with lively, fruity New World hop aromas."
+  },
+  "Triple FFF - Winter Sunset": {
+    "style": "Winter Ale",
+    "abv": "4.4%",
+    "desc": "A warming amber ale delivering rich seasonal fruit flavours, gentle spices, and a smooth malt finish."
+  },
+  "Crafty Brewing - Blind Side": {
+    "style": "Craft Lager",
+    "abv": "4.0%",
+    "desc": "A crisp, modern craft lager with subtle floral hop notes and a thoroughly refreshing, clean finish."
+  },
+  "Lilleys Cider Raspberry Mojito": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A vibrant fusion of juicy raspberry cider, zesty lime, and cooling fresh mint."
+  },
+  "Moorhouse’s - Blonde Witch": {
+    "style": "Blonde Ale",
+    "abv": "4.4%",
+    "desc": "A pale, aromatic golden ale bursting with zesty citrus fruit flavours and a crisp, dry finish."
   }
 }

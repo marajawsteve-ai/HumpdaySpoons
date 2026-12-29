@@ -1636,5 +1636,45 @@
     "style": "Blonde Ale",
     "abv": "4.4%",
     "desc": "A pale, aromatic golden ale bursting with zesty citrus fruit flavours and a crisp, dry finish."
+  },
+  "Dark Star - American Pale Ale": {
+    "style": "American Pale Ale",
+    "abv": "4.7%",
+    "desc": "Crisp and refreshing with vibrant citrus and pine aromas from classic American hops."
+  },
+  "Isle Of Skye - Gold": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "Light, refreshing golden ale featuring delicate floral notes and a crisp malt finish."
+  },
+  "Stewart - Jack Back": {
+    "style": "Amber Ale",
+    "abv": "4.2%",
+    "desc": "Balanced amber beer offering rich caramel malt sweetness and a gentle herbal bitterness."
+  },
+  "Indian - IPA": {
+    "style": "IPA",
+    "abv": "5.0%",
+    "desc": "Traditional British IPA packed with robust earthy hops and a satisfying bitter kick."
+  },
+  "Purple Moose - Dark Side of the Moose": {
+    "style": "Dark Ale",
+    "abv": "4.6%",
+    "desc": "Smooth dark ale with rich chocolate, roasted malt, and subtle dark fruit flavours."
+  },
+  "Sambrook’s - Pumphouse": {
+    "style": "Pale Ale",
+    "abv": "4.2%",
+    "desc": "Easy-drinking London pale ale bursting with fresh citrus fruit and a zesty finish."
+  },
+  "Sambrook’s - Wandle Ale": {
+    "style": "Bitter",
+    "abv": "3.8%",
+    "desc": "Classic English bitter with biscuit malt undertones and a pleasantly dry, hoppy finish."
+  },
+  "Flack Manor - New Forest": {
+    "style": "Bitter",
+    "abv": "4.0%",
+    "desc": "Delightful golden-amber bitter featuring subtle fruit aromas and a clean, refreshing palate."
   }
 }

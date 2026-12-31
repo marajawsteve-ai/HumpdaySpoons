@@ -1676,5 +1676,60 @@
     "style": "Bitter",
     "abv": "4.0%",
     "desc": "Delightful golden-amber bitter featuring subtle fruit aromas and a clean, refreshing palate."
+  },
+  "Healeys Flatler Strawberry & Lime": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A refreshing and sweet fruit cider bursting with vibrant flavours of juicy strawberries and tangy lime."
+  },
+  "Flack Manor - New Forest Classic IPA": {
+    "style": "English IPA",
+    "abv": "4.2%",
+    "desc": "A traditional, well-balanced golden IPA featuring floral hop aromas and a pleasantly crisp, bitter finish."
+  },
+  "Grainstore - Zahara": {
+    "style": "Golden Ale",
+    "abv": "4.2%",
+    "desc": "A light and refreshing golden ale brewed with citrus hops for a zesty, crisp finish."
+  },
+  "Frome - Funky Monkey": {
+    "style": "Bitter",
+    "abv": "4.0%",
+    "desc": "A lively and approachable amber ale with subtle malt sweetness and a gentle, fruity aroma."
+  },
+  "Greene King - Abbot Reserve": {
+    "style": "Strong Ale",
+    "abv": "6.5%",
+    "desc": "A rich, full-bodied dark ale offering complex dried fruit flavours, warming alcohol, and a bittersweet finish."
+  },
+  "Acorn - Jester IPA": {
+    "style": "IPA",
+    "abv": "4.3%",
+    "desc": "A modern British IPA showcasing bold tropical fruit aromas with a zesty, refreshing bitterness."
+  },
+  "Triple FFF - Moondance": {
+    "style": "Golden Ale",
+    "abv": "4.1%",
+    "desc": "A pale, highly drinkable golden ale packed with delicate floral aromas and a crisp citrus bite."
+  },
+  "Stonehenge - Heel Stone": {
+    "style": "Bitter",
+    "abv": "4.2%",
+    "desc": "A classic copper-coloured bitter delivering a pleasant blend of biscuity malt and earthy hop bitterness."
+  },
+  "Bowman - Wallops Wood": {
+    "style": "Golden Ale",
+    "abv": "4.0%",
+    "desc": "A smooth, straw-coloured session ale featuring subtle hints of summer fruits and a clean finish."
+  },
+  "Bowman - Swift One": {
+    "style": "Pale Ale",
+    "abv": "3.8%",
+    "desc": "A light, exceptionally thirst-quenching pale ale with gentle hop character and a crisp, dry finish."
+  },
+  "Maxim - John Bull Stout": {
+    "style": "Stout",
+    "abv": "4.5%",
+    "desc": "A rich and robust traditional stout boasting flavours of roasted coffee, dark chocolate, and cream."
   }
 }

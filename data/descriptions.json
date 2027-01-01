@@ -1731,5 +1731,30 @@
     "style": "Stout",
     "abv": "4.5%",
     "desc": "A rich and robust traditional stout boasting flavours of roasted coffee, dark chocolate, and cream."
+  },
+  "Exeter - Darkness": {
+    "style": "Stout",
+    "abv": "5.1%",
+    "desc": "A rich, dark stout offering robust roasted malt flavours with a smooth, warming finish."
+  },
+  "Rudgate - Valkyrie": {
+    "style": "Golden Ale",
+    "abv": "3.8%",
+    "desc": "A pale, refreshing golden ale with a delicate citrus hop aroma and crisp finish."
+  },
+  "Greene King - Ruddles": {
+    "style": "Best Bitter",
+    "abv": "3.7%",
+    "desc": "A classic English bitter delivering balanced malt sweetness and a gently hopped, sessionable bite."
+  },
+  "Branscombe - Olde Stoker": {
+    "style": "Dark Ale",
+    "abv": "4.3%",
+    "desc": "A traditional dark ale featuring complex caramel notes and a satisfyingly earthy bitterness."
+  },
+  "Crafty Brewing - Hop Tipple": {
+    "style": "Blonde Ale",
+    "abv": "4.1%",
+    "desc": "A zesty, light blonde ale bursting with vibrant tropical fruit and floral hop characteristics."
   }
 }

@@ -1756,5 +1756,20 @@
     "style": "Blonde Ale",
     "abv": "4.1%",
     "desc": "A zesty, light blonde ale bursting with vibrant tropical fruit and floral hop characteristics."
+  },
+  "Fierce - Noir": {
+    "style": "Black IPA",
+    "abv": "6.0%",
+    "desc": "A bold fusion of roasty dark malts and vibrant, piney American hop flavours."
+  },
+  "Stewart - Pentland IPA": {
+    "style": "IPA",
+    "abv": "3.9%",
+    "desc": "A refreshing, hop-forward Scottish session IPA packed with citrus and tropical fruit notes."
+  },
+  "Sandford Orchards Cherry": {
+    "style": "Fruit Cider",
+    "abv": "4.0%",
+    "desc": "A crisp, luscious cider infused with the natural sweetness of ripe Devon cherries."
   }
 }
